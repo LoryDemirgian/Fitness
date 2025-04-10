@@ -1,7 +1,6 @@
 import 'package:gymify/modules/home/domain/entities/item_entity.dart';
 import 'package:gymify/modules/home/domain/parameters/items_pagination_parameters.dart';
 import 'package:dartz/dartz.dart';
-import 'package:gymify/modules/home/domain/parameters/items_pagination_parameters.dart';
 
 import '../../../../core/errors/errors_handler.dart';
 import '../../../../core/errors/failure.dart';
