@@ -2,7 +2,7 @@ import 'package:gymify/core/core_component/app_network_image.dart';
 import 'package:gymify/core/extensions/ui_extensions/category_component_theme.dart';
 import 'package:gymify/modules/home/domain/entities/category_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategoryComponent extends StatelessWidget {
   const CategoryComponent({super.key, required this.category});

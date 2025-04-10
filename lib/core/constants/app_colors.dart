@@ -26,17 +26,61 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // TODO: customize your Colors
+
+  static const primary = Color(0XFFFF7600);
+  static const borderLiquidCircularProgressIndicatorColor = Color(0XFFB6DEFF);
+  static const accountsComponentColor = Color(0XFFF3F3F3);
+  static const yellow = Colors.yellow;
+
+  static const phoneNumberInAccountsComponentColor = Color(0xFF37353A);
+  static const activatedComponentColor = Color(0xFF4AC064);
+
+  static const blackGradientColor = Color(0x00939393);
+  static const blueForConsumedBalance = Color(0xFFB6DEFF);
+  static const blueForFontBalanceComponent = Color(0xFF108EF6);
+  static const blueForBalanceComponent = Color(0xFFB6DEFF);
+  static const whiteForConsumedBalanceColor = Color(0xFFD9D9D9);
+  static const needleDaysColor = Color(0xFF06BD62);
+
+  static const Color keyBoardButtonColor = Color(0x0D000000);
+  static const Color subscriptionStatusComponentColor = Color(0xffF8F8F8);
+  static const Color speedMetroFontBalanceColor = Color(0xFFB1B1B1);
+  static const Color servicesItemFontColor = Color(0xFF454545);
+  static const Color servicesItemDescriptionFontColor = Color(0x80454545);
+  static const Color sawaServiceComponentColor = Color(0xFFF3F3F3);
+  static const Color sawaServiceDividerColor = Color(0xFFFF7600);
+  static const Color financialStatementFontColor = Color(0x80454545);
+  static const Color fontLiteBlackColor = Color(0xFF444444);
+  static const Color nextButtonColor = Color(0xFFD9D9D9);
+  static const Color buttonDesActivateColor = Color(0xFFF3F3F3);
+  static const Color financialStatementBillColor = Color(0xFFE45A5A);
+  static const Color financialStatementRefundColor = Color(0xffFFAE32);
+  static const Color financialStatementPaymentColor = Color(0xff06BD62);
+  static const Color financialStatementCreditColor = Color(0xFF3191FF);
+  static const Color attachColor = Color(0xFF979797);
+
   static const Color green = Color(0xFF4CAF50);
   static const Color darkGrey = Color(0xFFB1B1B1);
+
   static const Color greyAccent = Color(0xFFF5F5F5);
   static const Color grey = Color(0xFFC7C7C7);
-  static const Color black = Color(0xFF333333);
+  static const Color black = Color(0xff000000);
   static const Color blue = Color(0xFF0978F2);
   static const Color red = Color(0xFFFF5757);
   static const Color white = Color(0xFFFFFFFF);
   static const Color transparent = Colors.transparent;
   static const Color blackAccent = Color(0xFF333333);
   static const Color darkGray = Color(0xFFDDDDDD);
+  static const Color darkGray1 = Color(0xFF626262);
+  static const Color blackLite = Color(0xFF777777);
+  static const Color hintColor = Color(0x80454545);
+  static const Color navigationIconBarColor = Color(0xFFACACAC);
+  static const Color closeColor = Color(0Xff29282f);
+  static const Color underLineOtpColor = Color(0Xffbfbfbf);
+  static const Color loginFontColor = Color(0Xff454545);
+  static const Color subscribeNow = Color(0XffFF7600);
+  static const Color changeSpeedDescription = Color(0x7F454545);
+  static const Color subscriptionManagementColor = Color(0xFFF3F3F3);
 
   static const Color textGrey = Color(0xFFA89E9E);
 

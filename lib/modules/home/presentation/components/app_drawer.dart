@@ -1,3 +1,4 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gymify/core/constants/app_colors.dart';
 import 'package:gymify/core/enums/app_languages.dart';
 import 'package:gymify/core/services/cache_storage_services.dart';
@@ -8,7 +9,6 @@ import 'package:gymify/modules/home/presentation/routes/home_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({
@@ -37,15 +37,9 @@ class AppDrawer extends StatelessWidget {
         children: [
           const Icon(Icons.dark_mode_outlined),
           SizedBox(width: 2.w),
-          TextButton(
-            onPressed: () => AppTheme().changeTheme(context),
-            child: Text(
-              AppTheme().isLight(context)
-                  ? LocaleKeys.darkMode.tr()
-                  : LocaleKeys.lightMode.tr(),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          )
+        
+           
+          
         ],
       );
 

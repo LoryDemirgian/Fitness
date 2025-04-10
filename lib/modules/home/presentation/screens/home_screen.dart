@@ -4,7 +4,7 @@ import 'package:gymify/modules/home/presentation/components/app_drawer.dart';
 import 'package:gymify/modules/home/presentation/components/category_component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/services/service_locator.dart';
 import '../../../../core/utils/base_state.dart';

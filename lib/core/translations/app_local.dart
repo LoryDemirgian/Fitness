@@ -3,7 +3,6 @@
 
   import '../enums/app_languages.dart';
   import '../services/cache_storage_services.dart';
-  import '../themes/app_theme.dart';
 
   /// Class [AppLocale] that handles localization logic in the app
   class AppLocale {
@@ -72,7 +71,7 @@
       await context.setLocale(newLocal);
 
       // update theme
-      Future.delayed(Duration.zero, () => AppTheme().refreshTheme(context));
+      // Future.delayed(Duration.zero, () => AppTheme().refreshTheme(context));
     }
 
     // Checks if the current language is English
