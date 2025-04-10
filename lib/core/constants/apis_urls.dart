@@ -43,6 +43,8 @@ class ApisUrls {
   /// Auth Feature APIs
   String get login => '$_baseApiUrl/auth/login';
   String get register => '$_baseApiUrl/auth/signUp';
+  String get test => 'http://127.0.0.1:8000/api/auth/register/send-otp';
+  String get verifyOtp => 'http://127.0.0.1:8000/api/auth/register/verify';
   String get refreshToken =>
       '$_baseApiUrl/auth/refreshToken'; // TODO: implement your refresh token end point
 

@@ -1,4 +1,4 @@
-import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gymify/core/constants/apis_urls.dart';
 import 'package:gymify/core/routes/app_routes.dart';
 import 'package:gymify/core/services/app_info_service.dart';
@@ -8,7 +8,6 @@ import 'package:gymify/core/themes/app_theme.dart';
 import 'package:gymify/core/translations/app_local.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'core/utils/print_log.dart';
 import 'generated/codegen_loader.g.dart';
@@ -48,21 +47,23 @@ class MyApp extends StatelessWidget {
     printLog("Current Language: ${AppLocale().currentLanguage(context)}");
     printLog("Cache Language: ${AppLocale().currencyCacheLanguage()}");
     // return Sizer Builder
-    return ResponsiveSizer(builder: (context, orientation, deviceType) {
-      return AdaptiveTheme(
-        light: AppTheme().lightTheme(context),
-        dark: AppTheme().darkTheme(context),
-        initial: AdaptiveThemeMode.light,
-        builder: (theme, darkTheme) => MaterialApp.router(
-          localizationsDelegates: context.localizationDelegates,
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          title: 'Base project v2',
-          theme: theme,
-          darkTheme: darkTheme,
-          routerConfig: AppRoutes.router,
-        ),
-      );
-    });
-  }
-}
+   return ScreenUtilInit(
+        designSize: const Size(430, 932),
+        ensureScreenSize: true,
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return MaterialApp.router(
+
+            theme: AppTheme().lightTheme,
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            title: 'Gymify',
+            routerConfig: AppRoutes.router,
+          );
+        },
+      
+    );
+  }}

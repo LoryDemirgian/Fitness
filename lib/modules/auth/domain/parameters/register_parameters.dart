@@ -8,7 +8,7 @@ class RegisterParameters extends BaseParameters {
   const RegisterParameters({
     required this.name,
     required this.password,
-    required this.phoneNumber,
+    required this.phoneNumber, required email,
   });
 
   @override

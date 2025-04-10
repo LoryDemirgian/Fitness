@@ -13,6 +13,15 @@ import 'package:gymify/modules/home/presentation/blocs/items_pagination_bloc/ite
 import 'package:get_it/get_it.dart';
 import 'package:logger/logger.dart';
 
+import '../../modules/authentication/data/data_source/Authentication_data_source.dart';
+import '../../modules/authentication/data/data_source/authentication_reomte_data_source.dart';
+import '../../modules/authentication/data/repository/signup_repository_imp.dart';
+import '../../modules/authentication/data/repository/verifyotprepositoryImp.dart';
+import '../../modules/authentication/domain/repository/signup_repository.dart';
+import '../../modules/authentication/domain/repository/verifyotp_repository.dart';
+import '../../modules/authentication/presentation/blocs/register/signup_bloc.dart';
+import '../../modules/authentication/presentation/blocs/verifyregister/verifyotpbloc.dart';
+
 final sl = GetIt.instance;
 final Logger logger = Logger();
 
@@ -46,12 +55,27 @@ class ServicesLocator {
     sl.registerFactory(() => HomeBloc(sl()));
     sl.registerFactory(() => ItemsPaginationBloc(sl()));
 
+    //new
+    sl.registerFactory(() => SignUpBloc(sl()));
+   sl.registerFactory(() => VerifyOtpBloc(sl()));
+
+
+
     //// REPOSITORIES
     sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImp(sl()));
     sl.registerLazySingleton<HomeRepository>(() => HomeRepositoryImp(sl()));
 
+    //new repositores
+    sl.registerLazySingleton<SignUpRepository>(() => SignUpRepositoryImp(sl()));
+    sl.registerLazySingleton<VerifyOtpRepository>(() => VerifyOtpRepositoryImp(sl()));
+
+
     //// DATA SOURCES
     sl.registerLazySingleton<AuthDataSource>(() => AuthRemoteDataSourceImp());
     sl.registerLazySingleton<HomeDataSource>(() => HomeDataSourceImp());
+
+    //new Datasources
+    sl.registerLazySingleton<AuthenticationDataSource>(() => AuthenticationRemoteDataSourceImp());
+
   }
 }
