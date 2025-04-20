@@ -13,8 +13,8 @@ import 'package:gymify/modules/home/presentation/blocs/items_pagination_bloc/ite
 import 'package:get_it/get_it.dart';
 import 'package:logger/logger.dart';
 
-import '../../modules/authentication/data/data_source/Authentication_data_source.dart';
-import '../../modules/authentication/data/data_source/authentication_reomte_data_source.dart';
+import '../../modules/authentication/data/data_source/auth_data_source.dart';
+import '../../modules/authentication/data/data_source/auth_reomte_data_source.dart';
 import '../../modules/authentication/data/repository/signup_repository_imp.dart';
 import '../../modules/authentication/data/repository/verifyotprepositoryImp.dart';
 import '../../modules/authentication/domain/repository/signup_repository.dart';

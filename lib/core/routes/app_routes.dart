@@ -4,10 +4,10 @@ import 'package:gymify/modules/auth/presentation/routes/register_route.dart';
 import 'package:gymify/modules/home/presentation/routes/home_route.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../modules/authentication/presentation/routes/first_route.dart';
+import '../../modules/authentication/presentation/routes/intro_route.dart';
 import '../../modules/authentication/presentation/routes/register_route.dart';
 import '../../modules/authentication/presentation/routes/verifyotp_route.dart';
-import '../../modules/authentication/presentation/screens/firstscreen.dart';
+import '../../modules/authentication/presentation/screens/introscreen.dart';
 import '../../modules/home/presentation/routes/items_pagination_route.dart';
 
 /// The [AppRoutes] class defines a static router instance of the GoRouter class,
@@ -38,7 +38,7 @@ class AppRoutes {
       ItemsPaginationRoute.route,
       SignUpRoute.route,
       VerifyOtpScreenRoute.route,
-      FirstRoute.route,
+      IntroRoute.route,
 
     ],
   );
