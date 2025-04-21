@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 
 class PositionedButton extends StatelessWidget {
   final String text;
@@ -48,11 +47,13 @@ class PositionedButton extends StatelessWidget {
           onPressed: onPressed,
           child: Text(
             text,
-            style: GoogleFonts.inknutAntiqua(
-              color: textColor,
-              fontSize: fontSize.sp,
-              fontWeight: fontWeight,
-            ),
+            style:
+          Theme.of(context).textTheme.titleSmall?.copyWith(
+            color: textColor,
+            fontSize: fontSize.sp,
+            fontWeight: fontWeight,
+          ),
+
           ),
         ),
       ),

@@ -23,7 +23,7 @@ import '../../modules/auth/presentation/routes/verifyotp_route.dart';
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: ResetPasswordRoute.name,
+    initialLocation: ForgotpasswordRoute.name,
 
     // TODO: add pages route here
     routes: [

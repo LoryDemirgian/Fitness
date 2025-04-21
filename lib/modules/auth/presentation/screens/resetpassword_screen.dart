@@ -1,6 +1,3 @@
-
-
-import 'package:google_fonts/google_fonts.dart';
 import 'package:gymify/core/core_component/app_button.dart';
 import 'package:gymify/core/core_component/loading_component.dart';
 import 'package:gymify/core/core_component/show_snack_bar.dart';
@@ -13,7 +10,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/services/service_locator.dart';
 import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
-
 import '../../domain/entities/resetpassword_entity.dart';
 import '../blocs/resetpassword/resetpassword_bloc.dart';
 import '../blocs/resetpassword/resetpassword_event.dart';
@@ -84,10 +80,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         SizedBox(width: 15.w),
                         Text(
                           "RESET PASSWORD",
-                          style: GoogleFonts.inknutAntiqua(
+                          style: Theme.of(context).textTheme.displayLarge?.copyWith(
                             color: Colors.white,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight.w700,// ← Change only the color
                           ),
                         ),
                         const Spacer(),
@@ -111,12 +107,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
                           children: [
                             Text(
-                             "reset password",
-                              style: GoogleFonts.inknutAntiqua(
-                                color: Colors.white,
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.w700,
-                              ),
+                             "RESET PASSWORD",
+
                             ),
                             SizedBox(height: 20.h),
                             CustomTextField(
@@ -133,13 +125,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: newPasswordController,
-                              hintText:"password",
+                              hintText:"PASSWORD",
                               isPassword: true,
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: confirmPasswordController,
-                              hintText: "confrim_password",
+                              hintText: "CONFRIM_PASSWORD",
                               isPassword: true,
                             ),
                             SizedBox(height: 30.h),

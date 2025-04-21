@@ -5,9 +5,9 @@ class AppColor {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
-      Color.fromRGBO(255, 255, 255, 1),
-      Color.fromRGBO(106, 159, 204, 1),
-      Color.fromRGBO(150, 34, 110, 1),
+      Color.fromRGBO(255, 255, 255, 0.3),
+      Color.fromRGBO(106, 159, 204, 0.7),
+      Color.fromRGBO(150, 34, 110, 0.9),
     ],
   );
 }

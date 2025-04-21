@@ -1,11 +1,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CustomDropdownField<T> extends StatelessWidget {
   final T value;
@@ -60,11 +56,11 @@ class CustomDropdownField<T> extends StatelessWidget {
               child: Text(
                 itemToString != null ? itemToString!(item) : item.toString(),
                 style: textStyle ??
-                    GoogleFonts.inknutAntiqua(
-                      fontSize: 18,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontSize: 18,
+                color: Colors.black,
+                fontWeight: FontWeight.w700,
+              ),
               ),
             );
           }).toList(),

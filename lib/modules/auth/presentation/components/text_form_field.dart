@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -55,11 +54,10 @@ class CustomTextField extends StatelessWidget {
         fillColor: fillColor ?? Colors.white,
         hintText: hintText,
         hintStyle: hintStyle ??
-            GoogleFonts.inknutAntiqua(
+            Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Colors.black,
               fontSize: 18.sp,
-              fontWeight: FontWeight.w700,
-
+              // fontWeight is already set in theme (w700/Bold)
             ),
         contentPadding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
         border: OutlineInputBorder(

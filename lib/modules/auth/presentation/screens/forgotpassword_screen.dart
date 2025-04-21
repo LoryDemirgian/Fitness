@@ -2,8 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/constants/app_gradient.dart';
 import '../../../../core/core_component/loading_component.dart';
 import '../../../../core/core_component/show_snack_bar.dart';
 import '../../../../core/services/service_locator.dart';
@@ -12,65 +10,10 @@ import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
 import '../../../../generated/locale_keys.g.dart';
 import '../../domain/entities/forgotpasswordentity.dart';
-import '../../domain/repository/forgotpasswordrepository.dart';
 import '../blocs/forgotpassword/forgotpassword_bloc.dart';
 import '../blocs/forgotpassword/forgotpassword_event.dart';
 import '../components/elevatedbutton.dart';
 import '../components/text_form_field.dart';
-
-
-/*
-class ForgotPasswordScreen extends StatelessWidget {
-  final TextEditingController emailController = TextEditingController();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ForgotPasswordBloc(sl<ForgotPasswordRepository>()),
-      child: BlocConsumer<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
-        listener: (context, state) {
-          if (state.isSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.data?.message ?? "OTP sent successfully")),
-            );
-          }
-          if (state.isError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.errorMessage ?? "Error sending OTP")),
-            );
-          }
-        },
-        builder: (context, state) {
-          return
-
-            Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  TextField(
-                    controller: emailController,
-                    decoration: InputDecoration(labelText: "Email"),
-                  ),
-                  ElevatedButton(
-                    onPressed: state.isLoading ? null : () {
-                      context.read<ForgotPasswordBloc>().add(
-                        ForgotPasswordSubmittedEvent(email: emailController.text),
-                      );
-                    },
-                    child: state.isLoading
-                        ? CircularProgressIndicator()
-                        : Text("Send OTP"),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}*/
 
 
 class ForgotPasswordScreen extends StatelessWidget {
@@ -94,9 +37,14 @@ class ForgotPasswordScreen extends StatelessWidget {
                   Positioned.fill(
                     child: Stack(
                       children: [
+                        // Debug version to verify image loading
                         Image.asset(
-                          "assets/images/OIP (1) 1.png",
+                          "assets/images/OIP 1.png",
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            debugPrint("Image error: $error"); // Check console
+                            return Container(color: Colors.red.withOpacity(0.5));; // Will show red if image fails
+                          },
                         ),
                         Container(
                           decoration: BoxDecoration(
@@ -124,7 +72,10 @@ class ForgotPasswordScreen extends StatelessWidget {
                         SizedBox(width: 15.w),
                         Text(
                           "REGESTEC",
-                          style: GoogleFonts.inknutAntiqua(
+
+                          style:
+
+                          Theme.of(context).textTheme.headlineMedium?.copyWith(
                             color: Colors.white,
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w700,
@@ -152,20 +103,25 @@ class ForgotPasswordScreen extends StatelessWidget {
                           padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
                           children: [
                             Text(
-                              "Forgot Password",
-                              style: GoogleFonts.inknutAntiqua(
+                              "FORGOT PASSWORD",
+                              style:
+                              Theme.of(context).textTheme.headlineMedium?.copyWith(
                                 color: Colors.white,
                                 fontSize: 24.sp,
                                 fontWeight: FontWeight.w700,
                               ),
+
                             ),
                             SizedBox(height: 20.h),
                             Text(
                               "Enter your email to receive a password reset link",
-                              style: TextStyle(
+                              style:
+                              Theme.of(context).textTheme.headlineSmall?.copyWith(
                                 color: Colors.white,
                                 fontSize: 14.sp,
+                                fontWeight: FontWeight.w300,
                               ),
+
                             ),
                             SizedBox(height: 30.h),
                             CustomTextField(
@@ -238,3 +194,57 @@ class ForgotPasswordScreen extends StatelessWidget {
     }
   }
 }
+
+
+/*
+class ForgotPasswordScreen extends StatelessWidget {
+  final TextEditingController emailController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => ForgotPasswordBloc(sl<ForgotPasswordRepository>()),
+      child: BlocConsumer<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
+        listener: (context, state) {
+          if (state.isSuccess) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.data?.message ?? "OTP sent successfully")),
+            );
+          }
+          if (state.isError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.errorMessage ?? "Error sending OTP")),
+            );
+          }
+        },
+        builder: (context, state) {
+          return
+
+            Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  TextField(
+                    controller: emailController,
+                    decoration: InputDecoration(labelText: "Email"),
+                  ),
+                  ElevatedButton(
+                    onPressed: state.isLoading ? null : () {
+                      context.read<ForgotPasswordBloc>().add(
+                        ForgotPasswordSubmittedEvent(email: emailController.text),
+                      );
+                    },
+                    child: state.isLoading
+                        ? CircularProgressIndicator()
+                        : Text("Send OTP"),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}*/

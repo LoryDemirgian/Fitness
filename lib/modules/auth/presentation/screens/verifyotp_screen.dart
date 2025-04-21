@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import '../../../../core/core_component/loading_component.dart';
@@ -12,7 +11,7 @@ import '../../domain/entities/verifyotpentity.dart';
 import '../blocs/verifyregister/verifyotpbloc.dart';
 import '../blocs/verifyregister/verifyotpevent.dart';
 import '../routes/verifyotp_route.dart';
-//
+
 class VerifyOtpScreen extends StatelessWidget {
   final TextEditingController phoneController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey();
@@ -51,7 +50,7 @@ class VerifyOtpScreen extends StatelessWidget {
                         children: [
                           Text(
                             "Enter Phone Number",
-                            style: GoogleFonts.inknutAntiqua(
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               fontSize: 20.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -61,7 +60,7 @@ class VerifyOtpScreen extends StatelessWidget {
                           SizedBox(height: 30.h),
                           Text(
                             "Enter OTP",
-                            style: GoogleFonts.inknutAntiqua(
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               fontSize: 20.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -104,11 +103,12 @@ class VerifyOtpScreen extends StatelessWidget {
       focusedBorderColor: Colors.white,
       styles: List.generate(
         6,
-            (index) => GoogleFonts.inknutAntiqua(
-          color: Colors.black,
-          fontSize: 18.sp,
-          fontWeight: FontWeight.w700,
-        ),
+            (index) =>
+                Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Colors.black,
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w700,
+                ),
       ),
       showFieldAsBox: true,
       filled: true,
@@ -136,10 +136,10 @@ class VerifyOtpScreen extends StatelessWidget {
               ? const LoadingComponent()
               : Text(
             "verify",
-            style: GoogleFonts.inknutAntiqua(
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Colors.white,
-              fontSize: 18.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 18.sp,      // Matches your size
+              fontWeight: FontWeight.w600, // SemiBold
             ),
           ),
         ),

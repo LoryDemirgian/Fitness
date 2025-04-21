@@ -8,7 +8,6 @@ import 'package:gymify/core/themes/app_theme.dart';
 import 'package:gymify/core/translations/app_local.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-
 import 'core/utils/print_log.dart';
 import 'generated/codegen_loader.g.dart';
 

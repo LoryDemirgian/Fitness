@@ -420,7 +420,7 @@ import '../constants/app_colors.dart';
 ///  where [darkTheme] represents the dark theme, [lightTheme] represents the basic theme.
 ///
 
-class AppTheme {
+/*class AppTheme {
   static AppTheme? _instance;
   AppTheme._();
   factory AppTheme() => _instance ??= AppTheme._();
@@ -559,6 +559,160 @@ class AppTheme {
       backgroundColor: AppColors.primary.withOpacity(0.8),
       contentTextStyle: const TextStyle(color: AppColors.white),
       actionTextColor: AppColors.white,
+    ),
+  );
+}*/
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class AppTheme {
+  static AppTheme? _instance;
+  AppTheme._();
+  factory AppTheme() => _instance ??= AppTheme._();
+
+  static const String _fontFamily = 'InknutAntiqua'; // Updated font family
+
+  final lightTheme = ThemeData.light().copyWith(
+    primaryColorLight: AppColors.primary,
+    brightness: Brightness.light,
+    primaryColor: AppColors.primary,
+    textTheme: TextTheme(
+      // Display Styles
+      displayLarge: TextStyle(
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w600, // SemiBold
+        color: AppColors.primary,
+        fontFamily: _fontFamily,
+      ),
+      displayMedium: TextStyle(
+        fontSize: 16.sp,
+        color: AppColors.changeSpeedDescription,
+        fontFamily: _fontFamily,
+        fontWeight: FontWeight.w500, // Medium
+      ),
+      displaySmall: TextStyle(
+        fontSize: 17.sp,
+        color: AppColors.fontLiteBlackColor,
+        fontFamily: _fontFamily,
+        fontWeight: FontWeight.w400, // Regular
+      ),
+
+      // Headline Styles
+      headlineLarge: TextStyle(
+        fontSize: 17.sp,
+        fontWeight: FontWeight.w700, // Bold
+        color: AppColors.subscribeNow,
+        fontFamily: _fontFamily,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 24.sp,
+        fontWeight: FontWeight.w600, // SemiBold
+        color: AppColors.fontLiteBlackColor,
+        fontFamily: _fontFamily,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 22.sp,
+        fontWeight: FontWeight.w700, // Bold
+        color: AppColors.loginFontColor,
+        fontFamily: _fontFamily,
+      ),
+
+      // Label Styles
+      labelLarge: TextStyle(
+        fontSize: 18.sp,
+        fontWeight: FontWeight.w600, // SemiBold
+        color: AppColors.fontLiteBlackColor,
+        fontFamily: _fontFamily,
+      ),
+      labelMedium: TextStyle(
+        fontSize: 16.sp,
+        color: AppColors.servicesItemDescriptionFontColor,
+        fontWeight: FontWeight.w500, // Medium
+        fontFamily: _fontFamily,
+      ),
+      labelSmall: TextStyle(
+        fontSize: 14.sp,
+        color: AppColors.blueForFontBalanceComponent,
+        fontWeight: FontWeight.w500, // Medium
+        fontFamily: _fontFamily,
+      ),
+
+      // Title Styles
+      titleLarge: TextStyle(
+        fontSize: 22.sp,
+        fontWeight: FontWeight.w500, // Medium
+        color: AppColors.servicesItemFontColor,
+        fontFamily: _fontFamily,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w500, // Medium
+        color: AppColors.fontLiteBlackColor,
+        fontFamily: _fontFamily,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 15.sp,
+        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w600, // SemiBold
+        fontFamily: _fontFamily,
+      ),
+
+      // Body Styles
+      bodyLarge: TextStyle(
+        fontSize: 16.sp,
+        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w600, // SemiBold
+        fontFamily: _fontFamily,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 14.sp,
+        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w500, // Medium
+        fontFamily: _fontFamily,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12.sp,
+        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w500, // Medium
+        fontFamily: _fontFamily,
+      ),
+    ),
+
+    // Other Theme Properties
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      iconTheme: const IconThemeData(color: AppColors.black),
+      toolbarTextStyle: TextStyle(
+        color: AppColors.black,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w700, // Bold
+        fontFamily: _fontFamily,
+      ),
+    ),
+
+    scaffoldBackgroundColor: AppColors.white,
+
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: TextStyle(
+        color: AppColors.hintColor,
+        fontFamily: _fontFamily,
+        fontSize: 18.sp,
+        fontWeight: FontWeight.w500, // Medium
+      ),
+      // ... other input decoration properties
+    ),
+
+    buttonTheme: const ButtonThemeData(
+      buttonColor: AppColors.green,
+    ),
+
+    snackBarTheme: SnackBarThemeData(
+      contentTextStyle: TextStyle(
+        color: AppColors.white,
+        fontFamily: _fontFamily,
+      ),
     ),
   );
 }

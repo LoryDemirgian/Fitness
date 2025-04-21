@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:gymify/core/core_component/app_button.dart';
 import 'package:gymify/core/core_component/loading_component.dart';
 import 'package:gymify/core/core_component/show_snack_bar.dart';
@@ -8,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../core/services/service_locator.dart';
+import '../../../../core/themes/app_color.dart';
 import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
 import '../../domain/entities/signup_entity.dart';
@@ -56,18 +55,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         Image.asset(
                           "assets/images/OIP (1) 1.png",
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            debugPrint("Image error: $error"); // Check console
+                            return Container(color: Colors.red.withOpacity(0.5));; // Will show red if image fails
+                          },
                         ),
                         Container(
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color.fromRGBO(255, 255, 255, 0.3),
-                                Color.fromRGBO(106, 159, 204, 0.7),
-                                Color.fromRGBO(150, 34, 110, 0.9),
-                              ],
-                            ),
+                          decoration: BoxDecoration(
+                            gradient: AppColor.onboardingGradient,
                           ),
                         ),
                       ],
@@ -87,10 +82,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         SizedBox(width: 15.w),
                         Text(
                           "REGESTEC",
-                          style: GoogleFonts.inknutAntiqua(
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                             color: Colors.white,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 18.sp,      // Override if needed
+                            fontWeight: FontWeight.w700, // Override if needed
                           ),
                         ),
                         const Spacer(),
@@ -115,11 +110,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           children: [
                             Text(
                               LocaleKeys.registic.tr(),
-                              style: GoogleFonts.inknutAntiqua(
+                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                                 color: Colors.white,
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 24.sp,      // Matches your size
+                                fontWeight: FontWeight.w700, // Bold
                               ),
+
                             ),
                             SizedBox(height: 10.h),
                             CustomTextField(

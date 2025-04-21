@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CustomElevatedButton extends StatelessWidget {
   final String text;
@@ -55,10 +54,13 @@ class CustomElevatedButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: GoogleFonts.inknutAntiqua(
-                color: textColor ?? Colors.white,
-                fontSize: fontSize ?? 18.sp,
-                fontWeight: fontWeight ?? FontWeight.w600,
+              style:
+                Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: fontSize?? 18.sp,
+                  fontWeight: fontWeight?? FontWeight.w600,
+
+
               ),
             ),
           ],

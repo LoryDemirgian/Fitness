@@ -1,13 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:gymify/modules/auth/presentation/screens/signup.dart';
 import '../../../../core/themes/app_color.dart' show AppColor, AppGradients;
 import '../../../../generated/locale_keys.g.dart';
 import '../components/positionedbutton.dart';
-//
+
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
 
@@ -67,25 +65,28 @@ class IntroScreen extends StatelessWidget {
                           children:[
                             Text(
                               'H.C GYM',
-                              style: GoogleFonts.inknutAntiqua(
+                              style:
+                              Theme.of(context).textTheme.titleSmall?.copyWith(
                                 color: Colors.white,
                                 fontSize: 30.sp,
                                 fontWeight: FontWeight.w400,
-                              ),
+                              )
+
 
                             ),
                             Text(
                              LocaleKeys.healthyCommunityGym.tr(),
-                              style: GoogleFonts.inknutAntiqua(
-                                color: Colors.white,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w400,
-                              ),
+                              style:
+                           Theme.of(context).textTheme.titleSmall?.copyWith(
+                             color: Colors.white,
+                             fontSize: 10.sp,
+                             fontWeight: FontWeight.w400,
+                           )
 
                              // Text(LocaleKeys.healthyCommunityGym.tr()),
                             )
                           ]
-                      )
+                      ),
 
                     ]),
 
