@@ -8,19 +8,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-//import 'package:gymify/modules/auth/presentation/blocs/register/register_bloc.dart';
-import 'package:gymify/modules/authentication/domain/entities/signup_entity.dart';
-import 'package:gymify/modules/authentication/presentation/blocs/register/signup_event.dart';
-import 'package:gymify/modules/authentication/presentation/routes/register_route.dart';
 
 import '../../../../core/services/service_locator.dart';
 import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
-import '../../../home/presentation/routes/home_route.dart';
+import '../../domain/entities/signup_entity.dart';
 import '../blocs/register/signup_bloc.dart';
+import '../blocs/register/signup_event.dart' show SignUpButtonTappedEvent;
+import '../components/dropdown.dart';
+import '../components/text_form_field.dart';
+import '../components/elevatedbutton.dart';
 import '../routes/verifyotp_route.dart';
-
-//
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -48,23 +46,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: Scaffold(
           body: BlocBuilder<SignUpBloc, BaseState<SignUpEntity>>(
             builder: (context, state) {
-              return Stack(
+              return
+                Stack(
                 children: [
+                  // Updated Background with Gradient
                   Positioned.fill(
-                    child: Image.asset(
-                      "assets/images/OIP (1) 1.png",
-                      fit: BoxFit.cover,
+                    child: Stack(
+                      children: [
+                        Image.asset(
+                          "assets/images/OIP (1) 1.png",
+                          fit: BoxFit.cover,
+                        ),
+                        Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color.fromRGBO(255, 255, 255, 0.3),
+                                Color.fromRGBO(106, 159, 204, 0.7),
+                                Color.fromRGBO(150, 34, 110, 0.9),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
 
-                  ),
-                 /* Positioned.fill(
-                  child: Opacity(
-                  opacity: 0.7, // Adjust the opacity if necessary
-                  child: Image.asset(
-                  "assets/images/constcolor.png",
-                  fit: BoxFit.cover,
-                  ),
-                  ),),*/
                   Positioned(
                     top: 35.h,
                     left: 10.w,
@@ -93,6 +102,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ],
                     ),
                   ),
+
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Padding(
@@ -104,7 +114,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
                           children: [
                             Text(
-                              "REGESTEC",
+                              LocaleKeys.registic.tr(),
                               style: GoogleFonts.inknutAntiqua(
                                 color: Colors.white,
                                 fontSize: 24.sp,
@@ -112,37 +122,46 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ),
                             ),
                             SizedBox(height: 10.h),
-                            _buildInputField(nameController, "NAME..."),
+                            CustomTextField(
+                              controller: nameController,
+                              hintText: LocaleKeys.name.tr(),
+                            ),
                             SizedBox(height: 15.h),
-                            _buildInputField(emailController, "USER NAME..."),
+                            CustomTextField(
+                              controller: emailController,
+                              hintText: LocaleKeys.userName.tr(),
+                            ),
                             SizedBox(height: 15.h),
-                            _buildInputField(phoneController, "PHONE NUMBER..."),
+                            CustomTextField(
+                              controller: phoneController,
+                              hintText: LocaleKeys.phoneNumber.tr(),
+                            ),
                             SizedBox(height: 15.h),
-                            _buildInputField(passwordController, "PASSWORD...", isPassword: true),
+                            CustomTextField(
+                              controller: passwordController,
+                              hintText: LocaleKeys.password.tr(),
+                              isPassword: true,
+                            ),
                             SizedBox(height: 15.h),
-
-                            _buildDropdownField(),
+                            CustomDropdownField<String>(
+                              value: selectedValue,
+                              items: dropDownItems,
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedValue = value!;
+                                });
+                              },
+                              icon: Icon(Icons.arrow_downward, color: Colors.black),
+                              padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 10.h),
+                            ),
                             SizedBox(height: 20.h),
                             Center(
                               child: SizedBox(
                                 width: 200.w,
                                 height: 50.h,
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFF612567),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(32),
-                                    ),
-                                  ),
+                                child: CustomElevatedButton(
+                                  text: LocaleKeys.register.tr(),
                                   onPressed: () => _testPressed(context),
-                                  child: Text(
-                                    LocaleKeys.register.tr(),
-                                    style: GoogleFonts.inknutAntiqua(
-                                      color: Colors.white,
-                                      fontSize: 18.sp,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
                                 ),
                               ),
                             ),
@@ -155,6 +174,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ),
                   ),
+
                   Positioned(
                     bottom: 0,
                     left: 0,
@@ -173,95 +193,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
-  Widget _buildInputField(TextEditingController controller, String hint,
-      {bool isPassword = false}) {
-    return
-      TextField(
-        controller: controller,
-        obscureText: isPassword,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: Colors.white,
-          hintText: hint,
-          hintStyle:
-          GoogleFonts.inknutAntiqua(
-            color: Colors.black,
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w700,
-
-          ),
-          contentPadding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30.0),  // Circular border
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30.0),  // Circular border
-            borderSide: BorderSide(color: Colors.white, width: 2),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30.0),  // Circular border
-            borderSide: BorderSide(color: Colors.white, width: 2),
-          ),
-        ),
-      );
-  }
-
-  Widget _buildDropdownField() {
-    return
-      Container(
-        height: 69.h,
-        width: 342.w,
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(28.r),
-          border: Border.all(color: Colors.transparent),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            value: selectedValue,
-            isExpanded: true,
-            icon: const Icon(Icons.arrow_drop_down),
-            onChanged: (value) {
-              setState(() {
-                selectedValue = value!;
-              });
-            },
-            items: dropDownItems.map((item) {
-              return DropdownMenuItem<String>(
-                value: item,
-                child: Text(
-                  item,
-                  style: GoogleFonts.inknutAntiqua(
-                    fontSize: 18.sp,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ),
-      );
-  }
-
   void _testPressed(BuildContext context) {
     if (!AppValidator().checkValidateFormsKeys(forms: [formKey])) return;
 
     context.read<SignUpBloc>().add(
       SignUpButtonTappedEvent(
         name: nameController.text,
-        email:emailController.text,
+        email: emailController.text,
         password: passwordController.text,
         phone: phoneController.text,
-
       ),
     );
   }
 
   void _testListener(BuildContext context, BaseState<SignUpEntity> state) {
     if (state.isError) {
-      // Show error in a more user-friendly way
       final errorMessage = state.errorMessage?.contains('email') ?? false
           ? 'This email is already registered'
           : state.errorMessage?.contains('phone') ?? false
@@ -275,5 +221,5 @@ class _SignUpScreenState extends State<SignUpScreen> {
       context.go(VerifyOtpScreenRoute.name);
       showSnackBar(context, 'OTP sent successfully!');
     }
-  }}
-
+  }
+}

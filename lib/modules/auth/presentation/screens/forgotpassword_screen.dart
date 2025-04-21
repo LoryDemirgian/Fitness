@@ -1,13 +1,25 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../../../../core/constants/app_gradient.dart';
+import '../../../../core/core_component/loading_component.dart';
+import '../../../../core/core_component/show_snack_bar.dart';
 import '../../../../core/services/service_locator.dart';
+import '../../../../core/themes/app_color.dart';
+import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
+import '../../../../generated/locale_keys.g.dart';
 import '../../domain/entities/forgotpasswordentity.dart';
 import '../../domain/repository/forgotpasswordrepository.dart';
 import '../blocs/forgotpassword/forgotpassword_bloc.dart';
 import '../blocs/forgotpassword/forgotpassword_event.dart';
+import '../components/elevatedbutton.dart';
+import '../components/text_form_field.dart';
 
-//
+
+/*
 class ForgotPasswordScreen extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
 
@@ -29,7 +41,9 @@ class ForgotPasswordScreen extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          return Scaffold(
+          return
+
+            Scaffold(
             body: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -55,5 +69,172 @@ class ForgotPasswordScreen extends StatelessWidget {
         },
       ),
     );
+  }
+}*/
+
+
+class ForgotPasswordScreen extends StatelessWidget {
+  final TextEditingController emailController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+   ForgotPasswordScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => sl<ForgotPasswordBloc>(),
+      child: BlocListener<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
+        listener: _testListener,
+        child: Scaffold(
+          body: BlocBuilder<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
+            builder: (context, state) {
+              return Stack(
+                children: [
+                  // Background with Image and AppGradients
+                  Positioned.fill(
+                    child: Stack(
+                      children: [
+                        Image.asset(
+                          "assets/images/OIP (1) 1.png",
+                          fit: BoxFit.cover,
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            gradient: AppColor.onboardingGradient,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Rest of your screen content remains exactly the same...
+                  Positioned(
+                    top: 35.h,
+                    left: 10.w,
+                    right: 5.w,
+                    child: Row(
+                      children: [
+                        InkWell(
+                          onTap: () => Navigator.pop(context),
+                          child: Image.asset(
+                            'assets/images/Arrow 1 (1).png',
+                            width: 24.w,
+                          ),
+                        ),
+                        SizedBox(width: 15.w),
+                        Text(
+                          "REGESTEC",
+                          style: GoogleFonts.inknutAntiqua(
+                            color: Colors.white,
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const Spacer(),
+                        Image.asset(
+                          'assets/images/Vector 1.png',
+                          height: 70.h,
+                          width: 40.w,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Main form content
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      child: Form(
+                        key: formKey,
+                        child: ListView(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
+                          children: [
+                            Text(
+                              "Forgot Password",
+                              style: GoogleFonts.inknutAntiqua(
+                                color: Colors.white,
+                                fontSize: 24.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            SizedBox(height: 20.h),
+                            Text(
+                              "Enter your email to receive a password reset link",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14.sp,
+                              ),
+                            ),
+                            SizedBox(height: 30.h),
+                            CustomTextField(
+                              controller: emailController,
+                              hintText: LocaleKeys.email.tr(),
+                            ),
+
+                            SizedBox(height: 30.h),
+
+                            Center(
+                              child: SizedBox(
+                                width: 200.w,
+                                height: 50.h,
+                                child: CustomElevatedButton(
+                                  text: "Send Reset Link",
+                                  onPressed: () => _testPressed(context),
+                                ),
+                              ),
+                            ),
+
+                            if (state.isLoading) ...[
+                              SizedBox(height: 30.h),
+                              const LoadingComponent(),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Image.asset(
+                      'assets/images/Rectangle 2.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _testPressed(BuildContext context) {
+    if (!AppValidator().checkValidateFormsKeys(forms: [formKey])) return;
+
+    context.read<ForgotPasswordBloc>().add(
+      ForgotPasswordSubmittedEvent(email: emailController.text),
+    );
+  }
+
+  void _testListener(BuildContext context, BaseState<ForgotPasswordEntity> state) {
+    if (state.isError) {
+      final errorMessage = state.errorMessage?.contains('email') ?? false
+          ? 'This email is not registered'
+          : state.errorMessage?.contains('server') ?? false
+          ? 'Server error. Please try again later'
+          : 'Password reset failed. Please try again';
+
+      showSnackBar(context, errorMessage);
+    }
+
+    if (state.isSuccess) {
+      showSnackBar(context, 'Password reset link sent successfully!');
+    }
   }
 }

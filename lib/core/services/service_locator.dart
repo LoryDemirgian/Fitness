@@ -1,26 +1,22 @@
 import 'package:gymify/modules/auth/data/data_source/auth_data_source.dart';
-import 'package:gymify/modules/auth/data/data_source/auth_remote_data_source_imp.dart';
-import 'package:gymify/modules/auth/data/repository/auth_repository_imp.dart';
-import 'package:gymify/modules/auth/domain/repository/auth_repository.dart';
-import 'package:gymify/modules/auth/presentation/blocs/login/login_bloc.dart';
-import 'package:gymify/modules/auth/presentation/blocs/register/register_bloc.dart';
-import 'package:gymify/modules/home/data/data_source/home_data_source.dart';
-import 'package:gymify/modules/home/data/data_source/home_data_source_imp.dart';
-import 'package:gymify/modules/home/data/repository/home_repository_imp.dart';
-import 'package:gymify/modules/home/domain/repository/home_repository.dart';
-import 'package:gymify/modules/home/presentation/blocs/home_bloc/home_bloc.dart';
-import 'package:gymify/modules/home/presentation/blocs/items_pagination_bloc/items_pagination_bloc.dart';
+
 import 'package:get_it/get_it.dart';
 import 'package:logger/logger.dart';
 
-import '../../modules/authentication/data/data_source/auth_data_source.dart';
-import '../../modules/authentication/data/data_source/auth_reomte_data_source.dart';
-import '../../modules/authentication/data/repository/signup_repository_imp.dart';
-import '../../modules/authentication/data/repository/verifyotprepositoryImp.dart';
-import '../../modules/authentication/domain/repository/signup_repository.dart';
-import '../../modules/authentication/domain/repository/verifyotp_repository.dart';
-import '../../modules/authentication/presentation/blocs/register/signup_bloc.dart';
-import '../../modules/authentication/presentation/blocs/verifyregister/verifyotpbloc.dart';
+import '../../modules/auth/data/data_source/auth_reomte_data_source.dart';
+import '../../modules/auth/data/repository/forgot_password_repository_imp.dart';
+import '../../modules/auth/data/repository/resetpassword_repository_imp.dart' show ResetPasswordRepositoryImp;
+import '../../modules/auth/data/repository/signup_repository_imp.dart';
+import '../../modules/auth/data/repository/verifyotprepositoryImp.dart';
+import '../../modules/auth/domain/repository/forgotpasswordrepository.dart';
+import '../../modules/auth/domain/repository/resetpassword_repository.dart';
+import '../../modules/auth/domain/repository/signup_repository.dart';
+import '../../modules/auth/domain/repository/verifyotp_repository.dart';
+import '../../modules/auth/presentation/blocs/forgotpassword/forgotpassword_bloc.dart';
+import '../../modules/auth/presentation/blocs/register/signup_bloc.dart';
+import '../../modules/auth/presentation/blocs/resetpassword/resetpassword_bloc.dart';
+import '../../modules/auth/presentation/blocs/verifyregister/verifyotpbloc.dart';
+
 
 final sl = GetIt.instance;
 final Logger logger = Logger();
@@ -50,32 +46,31 @@ class ServicesLocator {
 
   void init() {
     //// BLOCS
-    sl.registerFactory(() => LoginBloc(sl()));
-    sl.registerFactory(() => RegisterBloc(sl()));
-    sl.registerFactory(() => HomeBloc(sl()));
-    sl.registerFactory(() => ItemsPaginationBloc(sl()));
 
-    //new
+    sl.registerFactory(() => ForgotPasswordBloc(sl()));
     sl.registerFactory(() => SignUpBloc(sl()));
-   sl.registerFactory(() => VerifyOtpBloc(sl()));
+    sl.registerFactory(() => VerifyOtpBloc(sl()));
+    sl.registerFactory(() => ResetPasswordBloc(sl()));
 
 
 
     //// REPOSITORIES
-    sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImp(sl()));
-    sl.registerLazySingleton<HomeRepository>(() => HomeRepositoryImp(sl()));
+
 
     //new repositores
     sl.registerLazySingleton<SignUpRepository>(() => SignUpRepositoryImp(sl()));
     sl.registerLazySingleton<VerifyOtpRepository>(() => VerifyOtpRepositoryImp(sl()));
+    sl.registerLazySingleton<ForgotPasswordRepository>(() => ForgotPasswordRepositoryImp(sl()));
+    sl.registerLazySingleton<ResetPasswordRepository>(() => ResetPasswordRepositoryImp(sl()));
+
+
 
 
     //// DATA SOURCES
     sl.registerLazySingleton<AuthDataSource>(() => AuthRemoteDataSourceImp());
-    sl.registerLazySingleton<HomeDataSource>(() => HomeDataSourceImp());
 
-    //new Datasources
-    sl.registerLazySingleton<AuthenticationDataSource>(() => AuthenticationRemoteDataSourceImp());
+
+
 
   }
 }

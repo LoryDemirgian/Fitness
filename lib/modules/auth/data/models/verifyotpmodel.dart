@@ -55,5 +55,8 @@ class UserModel {
     createdAt: DateTime.parse(json['created_at']?? DateTime.now().toString()),
     id: json['id']??0,
   );
+
+
+
 }
 //

@@ -13,7 +13,7 @@ import '../data_source/auth_data_source.dart';
 import '../data_source/auth_reomte_data_source.dart';
 //
 class VerifyOtpRepositoryImp implements VerifyOtpRepository {
-  final AuthenticationDataSource dataSource;
+  final AuthDataSource dataSource;
 
   VerifyOtpRepositoryImp(this.dataSource);
 

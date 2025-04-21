@@ -1,17 +1,15 @@
 
 
 import 'package:dartz/dartz.dart';
-import 'package:gymify/modules/authentication/domain/parameters/signup_parameters.dart';
-import '../../../../core/errors/errors_handler.dart';
 import '../../../../core/errors/failure.dart';
-import '../../../auth/domain/parameters/register_parameters.dart';
 import '../../domain/entities/signup_entity.dart';
+import '../../domain/parameters/signup_parameters.dart';
 import '../../domain/repository/signup_repository.dart';
 import '../data_source/auth_data_source.dart';
 
 //
 class SignUpRepositoryImp extends SignUpRepository {
-  final AuthenticationDataSource authenticationDataSource;
+  final AuthDataSource authenticationDataSource;
   SignUpRepositoryImp(this.authenticationDataSource);
 
   @override

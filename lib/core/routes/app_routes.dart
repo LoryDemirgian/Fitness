@@ -1,14 +1,9 @@
-// import 'package:flutter/material.dart';
-import 'package:gymify/modules/auth/presentation/routes/login_route.dart';
+import 'package:gymify/modules/auth/presentation/routes/forgotpassword_route.dart';
 import 'package:gymify/modules/auth/presentation/routes/register_route.dart';
-import 'package:gymify/modules/home/presentation/routes/home_route.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../modules/authentication/presentation/routes/intro_route.dart';
-import '../../modules/authentication/presentation/routes/register_route.dart';
-import '../../modules/authentication/presentation/routes/verifyotp_route.dart';
-import '../../modules/authentication/presentation/screens/introscreen.dart';
-import '../../modules/home/presentation/routes/items_pagination_route.dart';
+import '../../modules/auth/presentation/routes/intro_route.dart';
+import '../../modules/auth/presentation/routes/resetpassword_route.dart';
+import '../../modules/auth/presentation/routes/verifyotp_route.dart';
 
 /// The [AppRoutes] class defines a static router instance of the GoRouter class,
 /// which is a routing solution commonly used in Flutter applications
@@ -28,17 +23,16 @@ import '../../modules/home/presentation/routes/items_pagination_route.dart';
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: SignUpRoute.name,
+    initialLocation: ResetPasswordRoute.name,
 
     // TODO: add pages route here
     routes: [
-      LoginRoute.route,
-      RegisterRoute.route,
-      HomeRoute.route,
-      ItemsPaginationRoute.route,
+
       SignUpRoute.route,
       VerifyOtpScreenRoute.route,
       IntroRoute.route,
+      ForgotpasswordRoute.route,
+      ResetPasswordRoute.route
 
     ],
   );

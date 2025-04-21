@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gymify/modules/authentication/domain/parameters/signup_parameters.dart';
-import 'package:gymify/modules/authentication/presentation/blocs/register/signup_event.dart';
+import 'package:gymify/modules/auth/presentation/blocs/register/signup_event.dart';
 import '../../../../../core/utils/base_state.dart';
-import '../../../../auth/presentation/blocs/register/register_bloc.dart';
 import '../../../domain/entities/signup_entity.dart';
+import '../../../domain/parameters/signup_parameters.dart';
 import '../../../domain/repository/signup_repository.dart';
 
 //

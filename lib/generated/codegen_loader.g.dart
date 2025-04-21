@@ -30,9 +30,7 @@ class CodegenLoader extends AssetLoader{
   "lightMode": "المود المضيء",
   "arabic": "عربي",
   "english": "انكليزي",
-  "phoneNumber": "رقم الهاتف",
   "enterYourPhoneNumber": "أدخل رقم هاتفك",
-  "password": "كلمة المرور",
   "enterPassword": "أدخل كلمة المرور",
   "login": "تسجيل الدخول",
   "doNotHaveAnAccount": "ليس لديك حساب؟",
@@ -271,7 +269,12 @@ class CodegenLoader extends AssetLoader{
   "userSelection": "انضم ك ",
   "specialist": "اخصائي",
   "patient": "مريض",
-  "healthyCommunityGym": "مجتمع صحي"
+  "healthyCommunityGym": "مجتمع صحي",
+  "registic": "إنشاء حساب",
+  "signIn": "تسجيل دخول",
+  "h.c Gym": "م ص جيم",
+  "phoneNumber": "قم الهاتف",
+  "password": "الرقم السري"
 };
 static const Map<String,dynamic> _en_US = {
   "noInternetConnection": "No Internet connection, try again later",
@@ -289,9 +292,9 @@ static const Map<String,dynamic> _en_US = {
   "lightMode": "Light Mode",
   "arabic": "Arabic",
   "english": "English",
-  "phoneNumber": "Phone Number",
+  "phoneNumber": "PHONE NUMBER...",
   "enterYourPhoneNumber": "Enter Your Phone Number",
-  "password": "Password",
+  "password": "PASSWORD...",
   "enterPassword": "Enter Your Password",
   "login": "Login",
   "doNotHaveAnAccount": "Don't Have An Account?",
@@ -337,7 +340,7 @@ static const Map<String,dynamic> _en_US = {
   "to": "To",
   "amount": "Amount",
   "add": "Add",
-  "name": "Name",
+  "name": "NAME...",
   "walletId": "Wallet Id",
   "addFriend": "Add friend",
   "friendAdded": "Friend {} Added Successfully",
@@ -416,7 +419,7 @@ static const Map<String,dynamic> _en_US = {
   "newPassword": "New Password",
   "confirmNewPassword": "Confirm New Password",
   "myProfile": "My Profile",
-  "userName": "User Name",
+  "userName": "USERNAME...",
   "qrCodeScanner": "QR code scanner",
   "pleaseMoveYourCameraOverAnotherDevicesScreen": "Please move your camera over another device’s screen",
   "forgetPassword": "Forget Password",
@@ -530,7 +533,10 @@ static const Map<String,dynamic> _en_US = {
   "userSelection": "User selection",
   "specialist": "Specialist",
   "patient": "Patient",
-  "healthyCommunityGym": "HEALTHY COMMUNITY GYM"
+  "healthyCommunityGym": "HEALTHY COMMUNITY GYM",
+  "regstec": "REGESTEC",
+  "signIn": "SIGN IN",
+  "h.c Gym": "H.C GYM"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ar_SY": _ar_SY, "en_US": _en_US};
 }

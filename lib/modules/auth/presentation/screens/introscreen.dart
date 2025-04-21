@@ -1,12 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:gymify/modules/authentication/presentation/screens/signup.dart';
-
-import '../../../../core/themes/gradient.dart' show AppGradients;
+import 'package:gymify/modules/auth/presentation/screens/signup.dart';
+import '../../../../core/themes/app_color.dart' show AppColor, AppGradients;
 import '../../../../generated/locale_keys.g.dart';
-import '../../../auth/presentation/screens/login_screen.dart';
+import '../components/positionedbutton.dart';
 //
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
@@ -19,10 +19,8 @@ class IntroScreen extends StatelessWidget {
           Positioned(
             left: -9.w,
             top: 19.h,
-             // update the path accordingly
-
-          child: Stack(
-          children: [
+            child: Stack(
+            children: [
             Container(
             width: 453.w,
             height: 919.h,
@@ -33,17 +31,16 @@ class IntroScreen extends StatelessWidget {
               ),
             ),
           ),
-          Container(
+            Container(
             width: 453.w,
             height: 919.h,
             decoration: const BoxDecoration(
-              gradient: AppGradients.onboardingGradient,
+              gradient: AppColor.onboardingGradient,
             ),
           ),
-        ],
-      ),
-
-    ),
+           ],
+           ),
+          ),
           Positioned(
             top: -60.h,
             left: -85.w,
@@ -78,7 +75,7 @@ class IntroScreen extends StatelessWidget {
 
                             ),
                             Text(
-                              "  HEALTHY COMMUNITY GYM",
+                             LocaleKeys.healthyCommunityGym.tr(),
                               style: GoogleFonts.inknutAntiqua(
                                 color: Colors.white,
                                 fontSize: 10.sp,
@@ -97,10 +94,6 @@ class IntroScreen extends StatelessWidget {
                 ]
             ),
           ),
-
-
-
-
           Padding(
             padding: EdgeInsets.only(bottom: 100.h), // adjust value as needed
             child: Align(
@@ -112,63 +105,30 @@ class IntroScreen extends StatelessWidget {
               ),
             ),
           ),
-
           SizedBox(height: 15,),
-          Positioned(
-            top: 615.h,
-            left: 85.w,
-            child: Container(
-              width: 224.w,
-              height: 74.h,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF612567),
-                borderRadius: BorderRadius.circular(32.r),
-              ),
-              child: TextButton(
-                onPressed: () {
-                 context.pushNamed("");
-                 //يساعد بلترجيع للصفحة يلي بدنا ياها
-                    // context.goNamed(signuproute.named),
-                },
-                child: Text(
-                  'SIGN IN',
-                  style: GoogleFonts.inknutAntiqua(
-                    color: Colors.white,
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ),
-            ),
+          PositionedButton(
+             text: LocaleKeys.signIn.tr(),
+            top: 615,
+            left: 85,
+            width: 224,
+            height: 74,
+            borderRadius: 40,
+            textColor: Colors.white,
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            onPressed: () =>  const SignUpScreen(),
           ),
-
-          Positioned(
-            top: 700.h,
-            left: 85.w,
-            child: Container(
-              width: 228.w,
-              height: 74.h,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF612567),
-                borderRadius: BorderRadius.circular(32.r),
-              ),
-              child: TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const SignUpScreen()),
-                  );
-                },
-                child: Text(
-                  'REGESTEC',
-                  style: GoogleFonts.inknutAntiqua(
-                    color: Colors.white,
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ),
-            ),
+          PositionedButton(
+            text: LocaleKeys.registic.tr(),
+            top: 700,
+            left: 85,
+            width: 228,
+            height: 74,
+            borderRadius: 40,
+            textColor: Colors.white,
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            onPressed: () => const SignUpScreen(),
           ),
           Positioned(
             bottom: 0,

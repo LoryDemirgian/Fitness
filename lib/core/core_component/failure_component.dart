@@ -4,8 +4,9 @@
 import 'package:gymify/core/errors/failure.dart';
 import 'package:gymify/core/services/service_locator.dart';
 import 'package:flutter/material.dart';
-import 'package:gymify/modules/auth/presentation/routes/login_route.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../modules/auth/presentation/routes/register_route.dart';
 
 /// The [FailureComponent] class is a generic component that takes a [Failure] object and dynamically selects the appropriate
 /// sub-component based on the runtime type of the failure. It uses a switch statement to determine the failure type and
@@ -86,7 +87,7 @@ class _ForceLogoutFailureComponentState
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.go(LoginRoute.name);
+      context.go(SignUpRoute.name);
     });
   }
 

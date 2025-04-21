@@ -3,15 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
-
 import '../../../../core/core_component/loading_component.dart';
 import '../../../../core/core_component/show_snack_bar.dart';
 import '../../../../core/utils/base_state.dart';
-import '../../../../generated/locale_keys.g.dart';
 import '../../../../core/services/service_locator.dart';
-import '../../../home/presentation/routes/home_route.dart';
 import '../../domain/entities/verifyotpentity.dart';
 import '../blocs/verifyregister/verifyotpbloc.dart';
 import '../blocs/verifyregister/verifyotpevent.dart';

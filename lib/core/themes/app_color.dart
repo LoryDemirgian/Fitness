@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class AppGradients {
+class AppColor {
   static const LinearGradient onboardingGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

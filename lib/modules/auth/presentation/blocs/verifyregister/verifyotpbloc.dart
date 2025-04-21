@@ -1,12 +1,8 @@
 import 'dart:async';
-
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gymify/modules/authentication/domain/entities/verifyotpentity.dart';
-import 'package:gymify/modules/authentication/presentation/blocs/verifyregister/verifyotpevent.dart';
-
+import 'package:gymify/modules/auth/presentation/blocs/verifyregister/verifyotpevent.dart';
 import '../../../../../core/utils/base_state.dart';
-import '../../../data/data_source/auth_reomte_data_source.dart';
+import '../../../domain/entities/verifyotpentity.dart';
 import '../../../domain/parameters/verifyotp_parameters.dart';
 import '../../../domain/repository/verifyotp_repository.dart';
 //

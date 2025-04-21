@@ -11,7 +11,7 @@ import 'app_colors.dart';
 ///     end: Alignment.bottomLeft,
 ///   );
 
-class AppGradients {
+class appgradient {
 
   // TODO: customize your gradents
   static const LinearGradient gradientName = LinearGradient(
