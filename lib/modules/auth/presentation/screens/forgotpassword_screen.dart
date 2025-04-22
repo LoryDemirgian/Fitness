@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/core_component/loading_component.dart';
 import '../../../../core/core_component/show_snack_bar.dart';
 import '../../../../core/services/service_locator.dart';
@@ -14,6 +15,7 @@ import '../blocs/forgotpassword/forgotpassword_bloc.dart';
 import '../blocs/forgotpassword/forgotpassword_event.dart';
 import '../components/elevatedbutton.dart';
 import '../components/text_form_field.dart';
+import '../routes/resetpassword_route.dart';
 
 
 class ForgotPasswordScreen extends StatelessWidget {
@@ -126,7 +128,15 @@ class ForgotPasswordScreen extends StatelessWidget {
                             SizedBox(height: 30.h),
                             CustomTextField(
                               controller: emailController,
-                              hintText: LocaleKeys.email.tr(),
+                              hintText: LocaleKeys.emaill.tr(),
+                              isFormField: true,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) return "Empty try to add data";
+                                if (!value.contains('@') || !value.contains('.')) {
+                                  return "Invalid email format";
+                                }
+                                return null;
+                              },
                             ),
 
                             SizedBox(height: 30.h),
@@ -190,6 +200,8 @@ class ForgotPasswordScreen extends StatelessWidget {
     }
 
     if (state.isSuccess) {
+      context.go(ResetPasswordRoute.name);
+
       showSnackBar(context, 'Password reset link sent successfully!');
     }
   }

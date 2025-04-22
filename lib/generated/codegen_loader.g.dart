@@ -30,7 +30,9 @@ class CodegenLoader extends AssetLoader{
   "lightMode": "المود المضيء",
   "arabic": "عربي",
   "english": "انكليزي",
+  "phoneNumber": "رقم الهاتف",
   "enterYourPhoneNumber": "أدخل رقم هاتفك",
+  "password": "كلمة المرور",
   "enterPassword": "أدخل كلمة المرور",
   "login": "تسجيل الدخول",
   "doNotHaveAnAccount": "ليس لديك حساب؟",
@@ -270,11 +272,14 @@ class CodegenLoader extends AssetLoader{
   "specialist": "اخصائي",
   "patient": "مريض",
   "healthyCommunityGym": "مجتمع صحي",
-  "registic": "إنشاء حساب",
+  "regestec": "إنشاء حساب",
   "signIn": "تسجيل دخول",
-  "h.c Gym": "م ص جيم",
-  "phoneNumber": "قم الهاتف",
-  "password": "الرقم السري"
+  "namee": "الاسم",
+  "emaill": "البريد الالكتروني",
+  "phoneNumberr": "رقم الهاتف",
+  "passwordd": "كلمة المرور",
+  "hgym": "م.صحي",
+  "signInn": "تسجيل دخول"
 };
 static const Map<String,dynamic> _en_US = {
   "noInternetConnection": "No Internet connection, try again later",
@@ -292,9 +297,9 @@ static const Map<String,dynamic> _en_US = {
   "lightMode": "Light Mode",
   "arabic": "Arabic",
   "english": "English",
-  "phoneNumber": "PHONE NUMBER...",
+  "phoneNumber": "Phone Number",
   "enterYourPhoneNumber": "Enter Your Phone Number",
-  "password": "PASSWORD...",
+  "password": "Password",
   "enterPassword": "Enter Your Password",
   "login": "Login",
   "doNotHaveAnAccount": "Don't Have An Account?",
@@ -340,7 +345,7 @@ static const Map<String,dynamic> _en_US = {
   "to": "To",
   "amount": "Amount",
   "add": "Add",
-  "name": "NAME...",
+  "name": "Name",
   "walletId": "Wallet Id",
   "addFriend": "Add friend",
   "friendAdded": "Friend {} Added Successfully",
@@ -419,7 +424,7 @@ static const Map<String,dynamic> _en_US = {
   "newPassword": "New Password",
   "confirmNewPassword": "Confirm New Password",
   "myProfile": "My Profile",
-  "userName": "USERNAME...",
+  "userName": "User Name",
   "qrCodeScanner": "QR code scanner",
   "pleaseMoveYourCameraOverAnotherDevicesScreen": "Please move your camera over another device’s screen",
   "forgetPassword": "Forget Password",
@@ -534,9 +539,13 @@ static const Map<String,dynamic> _en_US = {
   "specialist": "Specialist",
   "patient": "Patient",
   "healthyCommunityGym": "HEALTHY COMMUNITY GYM",
-  "regstec": "REGESTEC",
-  "signIn": "SIGN IN",
-  "h.c Gym": "H.C GYM"
+  "regestec": "REGESTEC",
+  "namee": "NAME...",
+  "emaill": "EMAIL...",
+  "phoneNumberr": "PHONE-NUMBER...",
+  "passwordd": "PASSWORD...",
+  "hgym": "H.C GYM",
+  "signInn": "SIGNIN"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ar_SY": _ar_SY, "en_US": _en_US};
 }

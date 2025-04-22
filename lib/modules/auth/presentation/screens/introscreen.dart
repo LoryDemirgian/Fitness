@@ -2,9 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gymify/modules/auth/presentation/screens/signup.dart';
+import '../../../../core/paths/images_paths.dart';
 import '../../../../core/themes/app_color.dart' show AppColor, AppGradients;
 import '../../../../generated/locale_keys.g.dart';
 import '../components/positionedbutton.dart';
+import '../routes/register_route.dart';
+import 'package:go_router/go_router.dart';
 
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
@@ -19,16 +22,6 @@ class IntroScreen extends StatelessWidget {
             top: 19.h,
             child: Stack(
             children: [
-            Container(
-            width: 453.w,
-            height: 919.h,
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage("assets/images/onboarding.png"),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
             Container(
             width: 453.w,
             height: 919.h,
@@ -48,23 +41,25 @@ class IntroScreen extends StatelessWidget {
             Stack(
                 children:[
                   Image.asset(
-                    'assets/images/Group 1.png',
+                    ImagesPaths.Group,
                     fit: BoxFit.contain,
                   ),
+                 // AssetImage(ImagesPaths.onboarding),
+                  //
                   Positioned(
                     top: 30.h, // adjust this to move your second image
                     left: 100.w,
                     child:
                     Row(children:[
                       Image.asset(
-                        'assets/images/Vector 1.png',
+                        ImagesPaths.vector1,
                         height: 150.h, // you can size it too
                         width: 100.w,
                       ),
                       Column(
                           children:[
                             Text(
-                              'H.C GYM',
+                          LocaleKeys.hgym.tr(),
                               style:
                               Theme.of(context).textTheme.titleSmall?.copyWith(
                                 color: Colors.white,
@@ -100,7 +95,7 @@ class IntroScreen extends StatelessWidget {
             child: Align(
               alignment: Alignment.center,
               child: Image.asset(
-                'assets/images/Vector 1 (1).png',
+                ImagesPaths.vector2,
                 width: 200.w,
                 height: 600.h,
               ),
@@ -108,7 +103,7 @@ class IntroScreen extends StatelessWidget {
           ),
           SizedBox(height: 15,),
           PositionedButton(
-             text: LocaleKeys.signIn.tr(),
+             text: LocaleKeys.signInn.tr(),
             top: 615,
             left: 85,
             width: 224,
@@ -117,10 +112,10 @@ class IntroScreen extends StatelessWidget {
             textColor: Colors.white,
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            onPressed: () =>  const SignUpScreen(),
+            onPressed: () =>context.push(SignUpRoute.name),
           ),
           PositionedButton(
-            text: LocaleKeys.registic.tr(),
+            text: LocaleKeys.regestec.tr(),
             top: 700,
             left: 85,
             width: 228,
@@ -129,14 +124,14 @@ class IntroScreen extends StatelessWidget {
             textColor: Colors.white,
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            onPressed: () => const SignUpScreen(),
+            onPressed: () =>  context.push(SignUpRoute.name),
           ),
           Positioned(
             bottom: 0,
             left: 0,
             right: 0,
             child: Image.asset(
-              'assets/images/Rectangle 2.png',
+              ImagesPaths.navbar,
               fit: BoxFit.contain,
             ),
           ),

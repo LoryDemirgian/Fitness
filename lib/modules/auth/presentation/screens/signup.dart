@@ -1,12 +1,14 @@
 import 'package:gymify/core/core_component/app_button.dart';
 import 'package:gymify/core/core_component/loading_component.dart';
 import 'package:gymify/core/core_component/show_snack_bar.dart';
+import 'package:gymify/core/paths/images_paths.dart';
 import 'package:gymify/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:gymify/modules/auth/presentation/routes/intro_route.dart';
 import '../../../../core/services/service_locator.dart';
 import '../../../../core/themes/app_color.dart';
 import '../../../../core/utils/app_validator.dart';
@@ -18,6 +20,8 @@ import '../components/dropdown.dart';
 import '../components/text_form_field.dart';
 import '../components/elevatedbutton.dart';
 import '../routes/verifyotp_route.dart';
+import 'package:go_router/go_router.dart';
+
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -53,12 +57,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     child: Stack(
                       children: [
                         Image.asset(
-                          "assets/images/OIP (1) 1.png",
+                         ImagesPaths.oip,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            debugPrint("Image error: $error"); // Check console
-                            return Container(color: Colors.red.withOpacity(0.5));; // Will show red if image fails
-                          },
                         ),
                         Container(
                           decoration: BoxDecoration(
@@ -76,12 +76,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     child: Row(
                       children: [
                         InkWell(
-                          onTap: () => Navigator.pop(context),
-                          child: Image.asset('assets/images/Arrow 1 (1).png', width: 24.w),
+                          onTap: ()  => context.pop(),
+                          child: Image.asset(ImagesPaths.arrow, width: 24.w),
                         ),
                         SizedBox(width: 15.w),
                         Text(
-                          "REGESTEC",
+                          LocaleKeys.regestec.tr(),
                           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                             color: Colors.white,
                             fontSize: 18.sp,      // Override if needed
@@ -90,7 +90,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ),
                         const Spacer(),
                         Image.asset(
-                          'assets/images/Vector 1.png',
+                          ImagesPaths.vector1,
                           height: 70.h,
                           width: 40.w,
                         ),
@@ -109,7 +109,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
                           children: [
                             Text(
-                              LocaleKeys.registic.tr(),
+                              LocaleKeys.regestec.tr(),
                               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                                 color: Colors.white,
                                 fontSize: 24.sp,      // Matches your size
@@ -120,23 +120,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             SizedBox(height: 10.h),
                             CustomTextField(
                               controller: nameController,
-                              hintText: LocaleKeys.name.tr(),
+                              hintText: LocaleKeys.namee.tr(),
+                              isFormField: true, // Enable form validation
+                              validator: AppValidator.nameValidator,
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: emailController,
-                              hintText: LocaleKeys.userName.tr(),
+                              hintText: LocaleKeys.emaill.tr(),
+                              isFormField: true,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) return "Empty try to add data";
+                                if (!value.contains('@') || !value.contains('.')) {
+                                  return "Invalid email format";
+                                }
+                                return null;
+                              },
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: phoneController,
-                              hintText: LocaleKeys.phoneNumber.tr(),
+                              hintText: LocaleKeys.phoneNumberr.tr(),
+                              keyboardType: TextInputType.phone,
+                              isFormField: true,
+                              validator: AppValidator.phoneValidator,
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: passwordController,
-                              hintText: LocaleKeys.password.tr(),
+                              hintText: LocaleKeys.passwordd.tr(),
                               isPassword: true,
+                              isFormField: true,
+                              validator: AppValidator.passwordValidator,
                             ),
                             SizedBox(height: 15.h),
                             CustomDropdownField<String>(
@@ -176,7 +191,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     left: 0,
                     right: 0,
                     child: Image.asset(
-                      'assets/images/Rectangle 2.png',
+                      ImagesPaths.navbar,
                       fit: BoxFit.contain,
                     ),
                   ),

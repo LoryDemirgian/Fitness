@@ -256,6 +256,13 @@
     "specialist":"اخصائي",
     "patient":"مريض",
     "healthyCommunityGym": "مجتمع صحي",
-    "registic": "إنشاء حساب",
-    "signIn": "تسجيل دخول"
+    "regestec": "إنشاء حساب",
+    "signIn":"تسجيل دخول",
+    "namee": "الاسم",
+    "emaill": "البريد الالكتروني",
+    "phoneNumberr": "رقم الهاتف",
+    "passwordd": "كلمة المرور",
+    "hgym": "م.صحي",
+    "signInn": "تسجيل دخول"
+
 }

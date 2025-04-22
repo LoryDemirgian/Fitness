@@ -36,4 +36,11 @@ class AppValidator {
         ? true
         : successCases.every((element) => element == true);
   }
+
+  static String? otpValidator(String? value, {int length = 6}) {
+    if (value == null || value.isEmpty) return "OTP cannot be empty";
+    if (!RegExp(r'^[0-9]+$').hasMatch(value)) return "OTP must contain only numbers";
+    if (value.length != length) return "OTP must be $length digits";
+    return null;
+  }
 }

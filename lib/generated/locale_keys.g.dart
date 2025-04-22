@@ -18,7 +18,9 @@ abstract class  LocaleKeys {
   static const lightMode = 'lightMode';
   static const arabic = 'arabic';
   static const english = 'english';
+  static const phoneNumber = 'phoneNumber';
   static const enterYourPhoneNumber = 'enterYourPhoneNumber';
+  static const password = 'password';
   static const enterPassword = 'enterPassword';
   static const login = 'login';
   static const doNotHaveAnAccount = 'doNotHaveAnAccount';
@@ -258,10 +260,13 @@ abstract class  LocaleKeys {
   static const specialist = 'specialist';
   static const patient = 'patient';
   static const healthyCommunityGym = 'healthyCommunityGym';
-  static const registic = 'REGISTIC';
+  static const regestec = 'regestec';
   static const signIn = 'signIn';
-  static const  Gym = 'h.c Gym';
-  static const phoneNumber = 'phoneNumber';
-  static const password = 'password';
+  static const namee = 'namee';
+  static const emaill = 'emaill';
+  static const phoneNumberr = 'phoneNumberr';
+  static const passwordd = 'passwordd';
+  static const hgym = 'hgym';
+  static const signInn = 'signInn';
 
 }

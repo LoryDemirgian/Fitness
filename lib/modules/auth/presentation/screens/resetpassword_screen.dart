@@ -1,6 +1,7 @@
 import 'package:gymify/core/core_component/app_button.dart';
 import 'package:gymify/core/core_component/loading_component.dart';
 import 'package:gymify/core/core_component/show_snack_bar.dart';
+import 'package:gymify/core/paths/images_paths.dart';
 import 'package:gymify/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +48,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     child: Stack(
                       children: [
                         Image.asset(
-                          "assets/images/OIP (1) 1.png",
+                          ImagesPaths.oip,
                           fit: BoxFit.cover,
                         ),
                         Container(
@@ -75,7 +76,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       children: [
                         InkWell(
                           onTap: () => Navigator.pop(context),
-                          child: Image.asset('assets/images/Arrow 1 (1).png', width: 24.w),
+                          child: Image.asset(ImagesPaths.arrow, width: 24.w),
                         ),
                         SizedBox(width: 15.w),
                         Text(
@@ -88,7 +89,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         ),
                         const Spacer(),
                         Image.asset(
-                          'assets/images/Vector 1.png',
+                          ImagesPaths.vector1,
                           height: 70.h,
                           width: 40.w,
                         ),
@@ -115,24 +116,32 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               controller: phoneController,
                               hintText: LocaleKeys.phoneNumber.tr(),
                               keyboardType: TextInputType.phone,
+                              isFormField: true,
+                              validator: AppValidator.phoneValidator,
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: otpController,
                               hintText: LocaleKeys.otp.tr(),
                               keyboardType: TextInputType.number,
+                                isFormField: true, // Enable validation
+                                validator: (value) => AppValidator.otpValidator(value)
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: newPasswordController,
                               hintText:"PASSWORD",
                               isPassword: true,
+                              isFormField: true,
+                              validator: AppValidator.passwordValidator,
                             ),
                             SizedBox(height: 15.h),
                             CustomTextField(
                               controller: confirmPasswordController,
                               hintText: "CONFRIM_PASSWORD",
                               isPassword: true,
+                              isFormField: true,
+                              validator: AppValidator.passwordValidator,
                             ),
                             SizedBox(height: 30.h),
                             Center(
@@ -160,7 +169,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     left: 0,
                     right: 0,
                     child: Image.asset(
-                      'assets/images/Rectangle 2.png',
+                      ImagesPaths.navbar,
                       fit: BoxFit.contain,
                     ),
                   ),
