@@ -1,9 +1,11 @@
 import 'package:gymify/modules/auth/presentation/routes/forgotpassword_route.dart';
+import 'package:gymify/modules/auth/presentation/routes/home_route.dart';
 import 'package:gymify/modules/auth/presentation/routes/register_route.dart';
 import 'package:go_router/go_router.dart';
 import '../../modules/auth/presentation/routes/intro_route.dart';
 import '../../modules/auth/presentation/routes/resetpassword_route.dart';
 import '../../modules/auth/presentation/routes/verifyotp_route.dart';
+import '../../modules/auth/presentation/screens/home_Screen.dart';
 
 /// The [AppRoutes] class defines a static router instance of the GoRouter class,
 /// which is a routing solution commonly used in Flutter applications
@@ -23,16 +25,17 @@ import '../../modules/auth/presentation/routes/verifyotp_route.dart';
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: IntroRoute.name,
+    initialLocation: SignUpRoute.name,
 
     // TODO: add pages route here
     routes: [
-
+      IntroRoute.route,
       SignUpRoute.route,
       VerifyOtpScreenRoute.route,
-      IntroRoute.route,
       ForgotpasswordRoute.route,
-      ResetPasswordRoute.route
+      ResetPasswordRoute.route,
+      HomeRoute.route,
+
 
     ],
   );

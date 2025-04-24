@@ -1,11 +1,12 @@
 import 'package:equatable/equatable.dart';
 
+
 class SignUpEntity extends Equatable {
 
-  final String? email;
-  final String? password;
-  final String? phone;
-  final String ?name;
+  final String email;
+  final String password;
+  final String phone;
+  final String name;
 
 
   const SignUpEntity({
@@ -23,7 +24,9 @@ class SignUpEntity extends Equatable {
       email,
       phone,
       name,
+
     ];
   }
 }
+
 //

@@ -573,6 +573,59 @@ class AppTheme {
 
   static const String _fontFamily = 'InknutAntiqua'; // Updated font family
 
+
+  // Define the default input decoration as a getter
+  InputDecoration get defaultInputDecoration => InputDecoration(
+    filled: true,
+    fillColor: Colors.white,
+    contentPadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(30.r),
+      borderSide: BorderSide.none,
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(30.r),
+      borderSide: BorderSide(
+        color: Colors.white,
+        width: 2.0.w,
+      ),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(30.r),
+      borderSide: BorderSide(
+        color: AppColors.primary,
+        width: 2.0.w,
+      ),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(30.r),
+      borderSide: BorderSide(
+        color: Colors.black,
+        width: 2.0.w,
+      ),
+    ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(30.r),
+      borderSide: BorderSide(
+        color: Colors.black,
+        width: 2.0.w,
+      ),
+    ),
+    errorMaxLines: 2,
+    errorStyle: TextStyle(
+      fontSize: 12.sp,
+      color: Colors.black,
+    ),
+    isDense: true,
+    hintStyle: TextStyle(
+      color: AppColors.black,
+      fontSize: 18.sp,
+      fontWeight: FontWeight.w500,
+      fontFamily: _fontFamily,
+    ),
+  );
+
+
   final lightTheme = ThemeData.light().copyWith(
     primaryColorLight: AppColors.primary,
     brightness: Brightness.light,
@@ -678,7 +731,6 @@ class AppTheme {
         fontFamily: _fontFamily,
       ),
     ),
-
     // Other Theme Properties
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
@@ -701,6 +753,7 @@ class AppTheme {
         fontSize: 18.sp,
         fontWeight: FontWeight.w500, // Medium
       ),
+
       // ... other input decoration properties
     ),
 
@@ -714,5 +767,7 @@ class AppTheme {
         fontFamily: _fontFamily,
       ),
     ),
+
   );
 }
+

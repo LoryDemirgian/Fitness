@@ -20,4 +20,3 @@ class  SignUpParameters extends BaseParameters {
   @override
   List<Object> get props => [email, password,phone,name];
 }
-//

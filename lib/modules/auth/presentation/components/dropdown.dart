@@ -38,10 +38,10 @@ class CustomDropdownField<T> extends StatelessWidget {
     return Container(
       height: height,
       width: width,
-      padding: padding ?? EdgeInsets.symmetric(horizontal: 20),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: backgroundColor ?? Colors.white,
-        borderRadius: BorderRadius.circular(borderRadius ?? 28),
+        borderRadius: BorderRadius.circular(borderRadius ?? 30),
         border: Border.all(color: Colors.transparent),
       ),
       child: DropdownButtonHideUnderline(

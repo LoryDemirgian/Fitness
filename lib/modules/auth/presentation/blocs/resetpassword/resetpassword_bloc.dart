@@ -6,10 +6,10 @@ import 'package:gymify/modules/auth/presentation/blocs/resetpassword/resetpasswo
 import '../../../../../core/utils/base_state.dart';
 import '../../../domain/entities/resetpassword_entity.dart';
 import '../../../domain/parameters/resetpassword_parameters.dart';
-import '../../../domain/repository/resetpassword_repository.dart';
+import '../../../domain/repository/auth_repository.dart';
 
 class ResetPasswordBloc extends Bloc<ResetPasswordEvent, BaseState<ResetPasswordEntity>> {
-  final ResetPasswordRepository repository;
+  final AuthRepository repository;
 
   ResetPasswordBloc(this.repository) : super(const BaseState<ResetPasswordEntity>()) {
     on<ResetPasswordSubmittedEvent>(_onResetPasswordSubmitted);

@@ -4,11 +4,11 @@ import 'package:gymify/modules/auth/presentation/blocs/register/signup_event.dar
 import '../../../../../core/utils/base_state.dart';
 import '../../../domain/entities/signup_entity.dart';
 import '../../../domain/parameters/signup_parameters.dart';
-import '../../../domain/repository/signup_repository.dart';
+import '../../../domain/repository/auth_repository.dart';
 
-//
+
 class SignUpBloc extends Bloc<SignupEvent, BaseState<SignUpEntity>> {
-  final SignUpRepository signUpRepository;
+  final AuthRepository signUpRepository;
   SignUpBloc(this.signUpRepository) : super(const BaseState<SignUpEntity>()) {
     on<SignUpButtonTappedEvent>(_signup);
   }

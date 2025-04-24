@@ -15,6 +15,7 @@ class VerifyOtpModel {
      this.expiresIn,
   });
 
+/*
   factory VerifyOtpModel.fromJson(Map<String, dynamic> json) {
     final data = json['data']??{};
     final userJson = data['user'];
@@ -28,6 +29,21 @@ class VerifyOtpModel {
       expiresIn: data['expires_in'],
     );
   }
+*/
+  factory VerifyOtpModel.fromJson(Map<String, dynamic> json) {
+    final userJson = json['user'];
+    final UserModel? user = userJson != null ? UserModel.fromJson(userJson) : null;
+
+    return VerifyOtpModel(
+      status: json['status'] ?? false,
+      message: json['message'] ?? 'Unknown response',
+      user: user,
+      accessToken: json['access_token'],
+      tokenType: json['token_type'],
+      expiresIn: json['expires_in'],
+    );
+  }
+
 }
 
 class UserModel {

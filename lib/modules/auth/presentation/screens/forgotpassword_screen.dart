@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/core_component/loading_component.dart';
 import '../../../../core/core_component/show_snack_bar.dart';
+import '../../../../core/paths/images_paths.dart';
 import '../../../../core/services/service_locator.dart';
 import '../../../../core/themes/app_color.dart';
 import '../../../../core/utils/app_validator.dart';
@@ -13,6 +14,7 @@ import '../../../../generated/locale_keys.g.dart';
 import '../../domain/entities/forgotpasswordentity.dart';
 import '../blocs/forgotpassword/forgotpassword_bloc.dart';
 import '../blocs/forgotpassword/forgotpassword_event.dart';
+import '../components/appscaffold.dart';
 import '../components/elevatedbutton.dart';
 import '../components/text_form_field.dart';
 import '../routes/resetpassword_route.dart';
@@ -25,7 +27,7 @@ class ForgotPasswordScreen extends StatelessWidget {
    ForgotPasswordScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+/*  Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<ForgotPasswordBloc>(),
       child: BlocListener<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
@@ -65,18 +67,13 @@ class ForgotPasswordScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         InkWell(
-                          onTap: () => Navigator.pop(context),
-                          child: Image.asset(
-                            'assets/images/Arrow 1 (1).png',
-                            width: 24.w,
-                          ),
+                          onTap: () => context.pop(),// Go back to the previous route,
+                          child: Image.asset(ImagesPaths.arrow, width: 24.w)
                         ),
                         SizedBox(width: 15.w),
                         Text(
-                          "REGESTEC",
-
+                        LocaleKeys.regestec.tr(),
                           style:
-
                           Theme.of(context).textTheme.headlineMedium?.copyWith(
                             color: Colors.white,
                             fontSize: 18.sp,
@@ -85,7 +82,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                         ),
                         const Spacer(),
                         Image.asset(
-                          'assets/images/Vector 1.png',
+                          ImagesPaths.vector1,
                           height: 70.h,
                           width: 40.w,
                         ),
@@ -105,7 +102,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                           padding: EdgeInsets.only(top: 140.h, bottom: 100.h),
                           children: [
                             Text(
-                              "FORGOT PASSWORD",
+                              LocaleKeys.forgetPassword.tr(),
                               style:
                               Theme.of(context).textTheme.headlineMedium?.copyWith(
                                 color: Colors.white,
@@ -138,20 +135,17 @@ class ForgotPasswordScreen extends StatelessWidget {
                                 return null;
                               },
                             ),
-
                             SizedBox(height: 30.h),
-
                             Center(
                               child: SizedBox(
                                 width: 200.w,
                                 height: 50.h,
                                 child: CustomElevatedButton(
-                                  text: "Send Reset Link",
+                                  text:  LocaleKeys.resend.tr(),
                                   onPressed: () => _testPressed(context),
                                 ),
                               ),
                             ),
-
                             if (state.isLoading) ...[
                               SizedBox(height: 30.h),
                               const LoadingComponent(),
@@ -162,16 +156,102 @@ class ForgotPasswordScreen extends StatelessWidget {
                     ),
                   ),
 
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Image.asset(
-                      'assets/images/Rectangle 2.png',
-                      fit: BoxFit.contain,
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      height: 70.h,
+                      width: double.infinity,
+                      child: Image.asset(
+                        ImagesPaths.navbar,
+                        fit: BoxFit.cover,
+
+                        width: double.infinity,
+                      ),
                     ),
                   ),
                 ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }*/
+
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => sl<ForgotPasswordBloc>(),
+      child: BlocListener<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
+        listener: _testListener,
+        child: AppScaffold(
+          backgroundImagePath: "assets/images/OIP 1.png",
+          gradient: AppColor.onboardingGradient,
+          title: LocaleKeys.regestec.tr(),
+          backRoute: null, // Using manual back button
+          hasVectorInAppBar: true,
+          hasNavBar: true, // We'll handle navbar manually
+          child: BlocBuilder<ForgotPasswordBloc, BaseState<ForgotPasswordEntity>>(
+            builder: (context, state) {
+              return SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  top: 100.h, // Adjusted for the app bar space
+                  left: 30.w,
+                  right: 30.w,
+                  bottom: 100.h,
+                ),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        LocaleKeys.forgetPassword.tr(),
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: Colors.white,
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 20.h),
+                      Text(
+                        "Enter your email to receive a password reset link",
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: Colors.white,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                      SizedBox(height: 30.h),
+                      CustomTextField(
+                        controller: emailController,
+                        hintText: LocaleKeys.emaill.tr(),
+                        isFormField: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) return "Empty try to add data";
+                          if (!value.contains('@') || !value.contains('.')) {
+                            return "Invalid email format";
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 30.h),
+                      Center(
+                        child: SizedBox(
+                          width: 200.w,
+                          height: 50.h,
+                          child: CustomElevatedButton(
+                            text: LocaleKeys.resend.tr(),
+                            onPressed: () => _testPressed(context),
+                          ),
+                        ),
+                      ),
+                      if (state.isLoading) ...[
+                        SizedBox(height: 30.h),
+                        const LoadingComponent(),
+                      ],
+                    ],
+                  ),
+                ),
               );
             },
           ),

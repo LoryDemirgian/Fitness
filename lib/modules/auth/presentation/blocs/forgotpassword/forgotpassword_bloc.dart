@@ -2,15 +2,14 @@
 
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/utils/base_state.dart';
 import '../../../domain/entities/forgotpasswordentity.dart';
 import '../../../domain/parameters/forgotpasswordparameters.dart';
-import '../../../domain/repository/forgotpasswordrepository.dart';
+import '../../../domain/repository/auth_repository.dart';
 import 'forgotpassword_event.dart';
 
 class ForgotPasswordBloc extends Bloc<ForgotPasswordEvent, BaseState<ForgotPasswordEntity>> {
-  final ForgotPasswordRepository repository;
+  final AuthRepository repository;
 
   ForgotPasswordBloc(this.repository) : super(const BaseState<ForgotPasswordEntity>()) {
     on<ForgotPasswordSubmittedEvent>(_onForgotPasswordSubmitted);

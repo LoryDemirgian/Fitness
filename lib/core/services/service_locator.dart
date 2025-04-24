@@ -1,17 +1,9 @@
 import 'package:gymify/modules/auth/data/data_source/auth_data_source.dart';
-
 import 'package:get_it/get_it.dart';
 import 'package:logger/logger.dart';
-
 import '../../modules/auth/data/data_source/auth_reomte_data_source.dart';
-import '../../modules/auth/data/repository/forgot_password_repository_imp.dart';
-import '../../modules/auth/data/repository/resetpassword_repository_imp.dart' show ResetPasswordRepositoryImp;
-import '../../modules/auth/data/repository/signup_repository_imp.dart';
-import '../../modules/auth/data/repository/verifyotprepositoryImp.dart';
-import '../../modules/auth/domain/repository/forgotpasswordrepository.dart';
-import '../../modules/auth/domain/repository/resetpassword_repository.dart';
-import '../../modules/auth/domain/repository/signup_repository.dart';
-import '../../modules/auth/domain/repository/verifyotp_repository.dart';
+import '../../modules/auth/data/repository/auth_repository_imp.dart';
+import '../../modules/auth/domain/repository/auth_repository.dart';
 import '../../modules/auth/presentation/blocs/forgotpassword/forgotpassword_bloc.dart';
 import '../../modules/auth/presentation/blocs/register/signup_bloc.dart';
 import '../../modules/auth/presentation/blocs/resetpassword/resetpassword_bloc.dart';
@@ -58,10 +50,9 @@ class ServicesLocator {
 
 
     //new repositores
-    sl.registerLazySingleton<SignUpRepository>(() => SignUpRepositoryImp(sl()));
-    sl.registerLazySingleton<VerifyOtpRepository>(() => VerifyOtpRepositoryImp(sl()));
-    sl.registerLazySingleton<ForgotPasswordRepository>(() => ForgotPasswordRepositoryImp(sl()));
-    sl.registerLazySingleton<ResetPasswordRepository>(() => ResetPasswordRepositoryImp(sl()));
+    sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImp(sl()));
+
+
 
 
 

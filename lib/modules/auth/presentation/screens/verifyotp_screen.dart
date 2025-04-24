@@ -1,12 +1,16 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:gymify/modules/auth/presentation/routes/home_route.dart';
 import '../../../../core/core_component/loading_component.dart';
 import '../../../../core/core_component/show_snack_bar.dart';
+import '../../../../core/errors/failure.dart';
 import '../../../../core/utils/base_state.dart';
 import '../../../../core/services/service_locator.dart';
+import '../../../../generated/locale_keys.g.dart';
 import '../../domain/entities/verifyotpentity.dart';
 import '../blocs/verifyregister/verifyotpbloc.dart';
 import '../blocs/verifyregister/verifyotpevent.dart';
@@ -21,9 +25,12 @@ class VerifyOtpScreen extends StatelessWidget {
 
   void _otpVerificationListener(BuildContext context, BaseState<VerifyOtpEntity> state) {
     if (state.isSuccess) {
-      context.go(VerifyOtpScreenRoute.name); // Ensure this is called
+      context.go(HomeRoute.name); // Ensure this is called
     }
     if (state.isError) {
+      final message = state.failure is ServerFailure
+          ? state.failure.message
+          : LocaleKeys.anUnexpectedError.tr();
       showSnackBar(context, state.errorMessage ?? "Error");
     }
   }

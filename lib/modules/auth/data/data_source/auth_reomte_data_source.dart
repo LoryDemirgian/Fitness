@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:gymify/core/services/cache_storage_services.dart';
 import 'package:gymify/modules/auth/data/data_source/auth_data_source.dart';
 import '../../../../core/constants/apis_urls.dart';
 import '../../../../core/services/api_services.dart';
+import '../../../../core/services/service_locator.dart';
 import '../../../../core/utils/app_response.dart';
 import '../../domain/parameters/forgotpasswordparameters.dart';
 import '../../domain/parameters/resetpassword_parameters.dart';
@@ -23,12 +26,9 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
 
     print("👤 SignUp Response: ${response.data}");  // Debug log
 
-    // Store the token if available (like in login)
-    if (response.data['data']?['access_token'] != null) {
-      await CacheStorageServices().setToken(response.data['data']['access_token']);
-    }
+//    CacheStorageServices().setToken(response.data['data']['access_token']);
 
-    return SignUpModel.fromJson(response.data['data']);
+    return SignUpModel.fromJson(response.data);
   }
 
   @override
@@ -38,17 +38,15 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
       data: parameters.toJson(),
     );
 
+    print("✅ RAW DATA TO PARSE: ${jsonEncode(response.data)}"); // <--- Here
+
     print("👤 OTP Response: ${response.data}");  // Debug log
 
-    // Store the token if available (like in login)
-    if (response.data['data']?['access_token'] != null) {
-      await CacheStorageServices().setToken(response.data['data']['access_token']);
-    }
 
-   // logger.d("🔐 Verify OTP Response: ${response.data}");
+
+    logger.d("🔐 Verify OTP Response: ${response.data}");
     return VerifyOtpModel.fromJson(response.data['data']);
   }
-
 
   @override
   Future<ForgotPasswordModel> ForgotPassword(ForgotPasswordParameters parameters) async {

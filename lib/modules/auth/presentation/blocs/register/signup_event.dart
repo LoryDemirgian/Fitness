@@ -1,6 +1,6 @@
 
 import 'package:equatable/equatable.dart';
-//
+
 sealed class SignupEvent extends Equatable {
   const SignupEvent();
 
