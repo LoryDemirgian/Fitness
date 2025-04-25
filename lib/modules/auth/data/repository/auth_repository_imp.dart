@@ -1,5 +1,3 @@
-
-
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/error_message_model.dart';
@@ -25,59 +23,49 @@ class AuthRepositoryImp extends AuthRepository {
 
   @override
   Future<Either<Failure, ForgotPasswordEntity>> forgotPassword(
-      ForgotPasswordParameters parameters) async {
-    return await ErrorsHandler.handleEither(
-          () async {
-        final model = await authDataSource.ForgotPassword(parameters);
+    ForgotPasswordParameters parameters,
+  ) async {
+    return await ErrorsHandler.handleEither(() async {
+      final model = await authDataSource.ForgotPassword(parameters);
 
-        if (!model.success) {
-          throw ServerException(
-            ErrorMessageModel(
-              statusMessage: model.message,
-              statusCode: 400,
-            ),
-          );
-        }
-
-        return ForgotPasswordEntity(
-          success: model.success,
-          message: model.message,
+      if (!model.success) {
+        throw ServerException(
+          ErrorMessageModel(statusMessage: model.message, statusCode: 400),
         );
-      },
-    );
-  }
+      }
 
+      return ForgotPasswordEntity(
+        success: model.success,
+        message: model.message,
+      );
+    });
+  }
 
   @override
   Future<Either<Failure, ResetPasswordEntity>> resetPassword(
-      ResetPasswordParameters parameters) async {
-    return await ErrorsHandler.handleEither(
-          () async {
-        final model = await authDataSource.resetPassword(parameters);
+    ResetPasswordParameters parameters,
+  ) async {
+    return await ErrorsHandler.handleEither(() async {
+      final model = await authDataSource.resetPassword(parameters);
 
-        if (!model.status) { // Changed from model.success to model.status
-          throw ServerException(
-            ErrorMessageModel(
-              statusMessage: model.message,
-              statusCode: 400,
-            ),
-          );
-        }
-
-        return ResetPasswordEntity(
-          success: model.status,
-          // Changed from model.success to model.status
-          message: model.message,
-          user: model.user?.toEntity(),
-          accessToken: model.accessToken,
-          tokenType: model.tokenType,
-          expiresIn: model.expiresIn,
+      if (!model.status) {
+        // Changed from model.success to model.status
+        throw ServerException(
+          ErrorMessageModel(statusMessage: model.message, statusCode: 400),
         );
-      },
-    );
+      }
+
+      return ResetPasswordEntity(
+        success: model.status,
+        // Changed from model.success to model.status
+        message: model.message,
+        user: model.user?.toEntity(),
+        accessToken: model.accessToken,
+        tokenType: model.tokenType,
+        expiresIn: model.expiresIn,
+      );
+    });
   }
-
-
 
   /*Future<Either<Failure, VerifyOtpEntity>> verifyOtp(
       VerifyOtpParameters parameters) async {
@@ -111,67 +99,33 @@ class AuthRepositoryImp extends AuthRepository {
 */
   @override
   Future<Either<Failure, VerifyOtpEntity>> verifyOtp(
-      VerifyOtpParameters parameters) async {
-    return await ErrorsHandler.handleEither(
-          () async {
-        final model = await authDataSource.verifyOtp(parameters);
+    VerifyOtpParameters parameters,
+  ) async {
+    return await ErrorsHandler.handleEither(() async {
+      final model = await authDataSource.verifyOtp(parameters);
 
-        // Only throw if status is explicitly false
-        if (model.status == false) {
-          throw ServerException(
-            ErrorMessageModel(
-              statusMessage: model.message,
-              statusCode: 400,
-            ),
-          );
-        }
-
-        return VerifyOtpEntity(
-          status: model.status,
-          message: model.message,
-          user: UserEntity(
-            name: model.user?.name ?? '',
-            email: model.user?.email ?? '',
-            phone: model.user?.phone ?? '',
-            id: model.user?.id ?? 0,
-          ),
-          accessToken: model.accessToken ?? '',
-        );
-      },
-    );
-  }
-  Future<Either<Failure, SignUpEntity>> SignUp(SignUpParameters parameters) {
-    return ErrorsHandler.handleEither(() async {
-      final model = await authDataSource.SignUp(parameters);
-
-      if (!model.success) {
-        throw Failure("Request failed");
-      }
-
-      if (model.errors != null) {
-        final errorMsg = _formatErrors(model.errors!);
-        throw Failure(errorMsg);
-      }
-
-      if (model.message != null) {
-        return SignUpEntity(
-          email: parameters.email,
-          password: parameters.password,
-          phone: parameters.phone,
-          name: parameters.name,
+      // Only throw if status is explicitly false
+      if (model.status == false) {
+        throw ServerException(
+          ErrorMessageModel(statusMessage: model.message, statusCode: 400),
         );
       }
 
-      throw Failure("Unexpected response format");
+      return VerifyOtpEntity(
+        status: model.status,
+        message: model.message,
+        user: UserEntity(
+          name: model.user?.name ?? '',
+          email: model.user?.email ?? '',
+          phone: model.user?.phone ?? '',
+          id: model.user?.id ?? 0,
+        ),
+        accessToken: model.accessToken ?? '',
+      );
     });
   }
 
-
-  String _formatErrors(Map<String, dynamic> errors) {
-    return errors.entries
-        .map((e) => "${e.key}: ${(e.value as List).join(', ')}")
-        .join('\n');
+  Future<Either<Failure, void>> signup(SignUpParameters parameters) {
+    return ErrorsHandler.handleEither(() => authDataSource.signup(parameters));
   }
 }
-
-

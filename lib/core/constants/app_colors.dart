@@ -81,6 +81,9 @@ class AppColors {
   static const Color subscribeNow = Color(0XffFF7600);
   static const Color changeSpeedDescription = Color(0x7F454545);
   static const Color subscriptionManagementColor = Color(0xFFF3F3F3);
+  static const Color gradientColor1 = Color.fromRGBO(255, 255, 255, 0.69);
+  static const Color gradientColor2 = Color.fromRGBO(106, 159, 204, 0.69);
+  static const Color gradientColor3 = Color.fromRGBO(150, 34, 110, 0.69);
 
   static const Color textGrey = Color(0xFFA89E9E);
 

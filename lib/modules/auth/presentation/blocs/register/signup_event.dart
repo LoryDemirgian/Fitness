@@ -1,7 +1,9 @@
+//import 'package:equatable/equatable.dart';
+//// event file is a part of bloc file we declare it like this , and any import will be in bloc file
 
-import 'package:equatable/equatable.dart';
+part of "signup_bloc.dart";
 
-sealed class SignupEvent extends Equatable {
+class SignupEvent extends Equatable {
   const SignupEvent();
 
   @override

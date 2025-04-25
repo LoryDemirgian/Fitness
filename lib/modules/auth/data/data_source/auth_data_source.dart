@@ -8,12 +8,16 @@ import '../models/signup_model.dart';
 import '../models/verifyotpmodel.dart';
 
 abstract class AuthDataSource {
-  Future<SignUpModel> SignUp(SignUpParameters parameters);
+ // Future<void> SignUpModel(SignUpParameters parameters);
+ /// function name  in camel case  first char is lower
+ ///edit another function 
+   Future<void> signup(SignUpParameters parameters);
 
   Future<VerifyOtpModel> verifyOtp(VerifyOtpParameters parameters);
 
-  Future<ForgotPasswordModel> ForgotPassword(ForgotPasswordParameters parameters);
+  Future<ForgotPasswordModel> ForgotPassword(
+    ForgotPasswordParameters parameters,
+  );
 
   Future<ResetPasswordModel> resetPassword(ResetPasswordParameters parameters);
 }
-

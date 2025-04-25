@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:gymify/core/constants/app_gradient.dart';
 
 import '../../../../core/paths/images_paths.dart';
-import '../../../../core/themes/app_color.dart';
 
 class AppScaffold extends StatelessWidget {
   final Widget child;
@@ -24,7 +24,7 @@ class AppScaffold extends StatelessWidget {
     this.hasNavBar = true,
     this.hasAppBar = true,
     this.backgroundImagePath,
-    this.gradient = AppColor.onboardingGradient,
+    this.gradient = AppGradient.gradientName,
     this.hasVectorInAppBar = true,
     this.padding,
   });
@@ -33,41 +33,41 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: hasAppBar && title != null
-          ? AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: backRoute != null
-            ? IconButton(
-          icon: Image.asset(
-            ImagesPaths.arrow,
-            width: 24.w,
-          ),
-          onPressed: () => context.go(backRoute!),
-        )
-            : null,
-        title: Text(
-          title!,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            color: Colors.white,
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        actions: hasVectorInAppBar
-            ? [
-          Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Image.asset(
-              ImagesPaths.vector1,
-              height: 70.h,
-              width: 40.w,
-            ),
-          ),
-        ]
-            : null,
-      )
-          : null,
+      appBar:
+          hasAppBar && title != null
+              ? AppBar(
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                leading:
+                    backRoute != null
+                        ? IconButton(
+                          icon: Image.asset(ImagesPaths.arrow, width: 24.w),
+                          onPressed: () => context.go(backRoute!),
+                        )
+                        : null,
+                title: Text(
+                  title!,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    color: Colors.white,
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                actions:
+                    hasVectorInAppBar
+                        ? [
+                          Padding(
+                            padding: EdgeInsets.only(right: 10.w),
+                            child: Image.asset(
+                              ImagesPaths.vector1,
+                              height: 70.h,
+                              width: 40.w,
+                            ),
+                          ),
+                        ]
+                        : null,
+              )
+              : null,
       body: Stack(
         children: [
           // Background image (if provided)
@@ -79,10 +79,6 @@ class AppScaffold extends StatelessWidget {
                 image: DecorationImage(
                   image: AssetImage(backgroundImagePath!),
                   fit: BoxFit.cover,
-                  colorFilter: ColorFilter.mode(
-                    Colors.black.withOpacity(0.2),
-                    BlendMode.darken,
-                  ),
                 ),
               ),
             ),
@@ -91,30 +87,26 @@ class AppScaffold extends StatelessWidget {
           Container(
             width: double.infinity,
             height: double.infinity,
-            decoration: BoxDecoration(
-              gradient: gradient,
-            ),
+            decoration: BoxDecoration(gradient: gradient),
           ),
 
           // Content
           SafeArea(
-            child: Padding(
-              padding: padding ?? EdgeInsets.zero,
-              child: child,
-            ),
+            child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
           ),
         ],
       ),
-      bottomNavigationBar: hasNavBar
-          ? SizedBox(
-        height: 70.h,
-        child: Image.asset(
-          ImagesPaths.bottombar,
-          fit: BoxFit.cover,
-          width: double.infinity,
-        ),
-      )
-          : null,
+      bottomNavigationBar:
+          hasNavBar
+              ? SizedBox(
+                height: 70.h,
+                child: Image.asset(
+                  ImagesPaths.bottombar,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                ),
+              )
+              : null,
     );
   }
 }

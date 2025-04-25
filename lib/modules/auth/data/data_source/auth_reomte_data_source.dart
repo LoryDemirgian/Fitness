@@ -16,19 +16,9 @@ import '../models/signup_model.dart' show SignUpModel;
 import '../models/verifyotpmodel.dart';
 
 class AuthRemoteDataSourceImp extends AuthDataSource {
-
   @override
-  Future<SignUpModel> SignUp(SignUpParameters parameters) async {
-    AppResponse response = await ApiServices().post(
-      ApisUrls().signup,
-      data: parameters.toJson(),
-    );
-
-    print("👤 SignUp Response: ${response.data}");  // Debug log
-
-//    CacheStorageServices().setToken(response.data['data']['access_token']);
-
-    return SignUpModel.fromJson(response.data);
+  Future<void> signup(SignUpParameters parameters) async {
+    await ApiServices().post(ApisUrls().signup, data: parameters.toJson());
   }
 
   @override
@@ -40,16 +30,16 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
 
     print("✅ RAW DATA TO PARSE: ${jsonEncode(response.data)}"); // <--- Here
 
-    print("👤 OTP Response: ${response.data}");  // Debug log
-
-
+    print("👤 OTP Response: ${response.data}"); // Debug log
 
     logger.d("🔐 Verify OTP Response: ${response.data}");
     return VerifyOtpModel.fromJson(response.data['data']);
   }
 
   @override
-  Future<ForgotPasswordModel> ForgotPassword(ForgotPasswordParameters parameters) async {
+  Future<ForgotPasswordModel> ForgotPassword(
+    ForgotPasswordParameters parameters,
+  ) async {
     AppResponse response = await ApiServices().post(
       ApisUrls().forgotPassword,
       data: parameters.toJson(),
@@ -59,7 +49,9 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
   }
 
   @override
-  Future<ResetPasswordModel> resetPassword(ResetPasswordParameters parameters) async {
+  Future<ResetPasswordModel> resetPassword(
+    ResetPasswordParameters parameters,
+  ) async {
     AppResponse response = await ApiServices().post(
       ApisUrls().resetPassword,
       data: parameters.toJson(),
@@ -67,7 +59,3 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
     return ResetPasswordModel.fromJson(response.data);
   }
 }
-
-
-
-

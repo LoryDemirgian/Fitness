@@ -15,7 +15,7 @@ import '../../domain/entities/resetpassword_entity.dart';
 import '../blocs/resetpassword/resetpassword_bloc.dart';
 import '../blocs/resetpassword/resetpassword_event.dart';
 import '../components/appscaffold.dart';
-import '../components/text_form_field.dart';
+import '../components/auth_text_form_field.dart';
 import '../components/elevatedbutton.dart';
 import '../routes/home_route.dart';
 
@@ -30,7 +30,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController otpController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 
@@ -60,42 +61,34 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         children: [
                           Text(
                             "RESET PASSWORD",
-                            style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                              color: Colors.white,
-                            ),
+                            style: Theme.of(context).textTheme.displayLarge
+                                ?.copyWith(color: Colors.white),
                           ),
                         ],
                       ),
                       SizedBox(height: 20.h),
-                      CustomTextField(
+                      AuthTextFormField(
                         controller: phoneController,
-                        hintText: LocaleKeys.phoneNumber.tr(),
                         keyboardType: TextInputType.phone,
-                        isFormField: true,
                         validator: AppValidator.phoneValidator,
                       ),
                       SizedBox(height: 15.h),
-                      CustomTextField(
+                      AuthTextFormField(
                         controller: otpController,
-                        hintText: LocaleKeys.otp.tr(),
+
                         keyboardType: TextInputType.number,
-                        isFormField: true,
                         validator: (value) => AppValidator.otpValidator(value),
                       ),
                       SizedBox(height: 15.h),
-                      CustomTextField(
+                      AuthTextFormField(
                         controller: newPasswordController,
-                        hintText: "PASSWORD",
-                        isPassword: true,
-                        isFormField: true,
+
                         validator: AppValidator.passwordValidator,
                       ),
                       SizedBox(height: 15.h),
-                      CustomTextField(
+                      AuthTextFormField(
                         controller: confirmPasswordController,
-                        hintText: "CONFRIM_PASSWORD",
-                        isPassword: true,
-                        isFormField: true,
+
                         validator: AppValidator.passwordValidator,
                       ),
                       SizedBox(height: 30.h),
@@ -114,7 +107,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         const LoadingComponent(),
                       ],
                       SizedBox(height: 30.h),
-                    // Space before bottom navbar
+                      // Space before bottom navbar
                     ],
                   ),
                 ),
@@ -126,12 +119,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 
-
-
   void _resetPasswordPressed(BuildContext context) {
     if (!AppValidator().checkValidateFormsKeys(forms: [formKey])) return;
     if (newPasswordController.text != confirmPasswordController.text) {
-      showSnackBar(context,"passwords_do_not_match");
+      showSnackBar(context, "passwords_do_not_match");
       return;
     }
 
@@ -145,14 +136,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 
-  void _resetPasswordListener(BuildContext context, BaseState<ResetPasswordEntity> state) {
+  void _resetPasswordListener(
+    BuildContext context,
+    BaseState<ResetPasswordEntity> state,
+  ) {
     if (state.isError) {
-      showSnackBar(context, state.errorMessage ??"reset_password_failed");
+      showSnackBar(context, state.errorMessage ?? "reset_password_failed");
     }
 
     if (state.isSuccess) {
       context.go(HomeRoute.name);
-      showSnackBar(context,"password_reset_successfully");
+      showSnackBar(context, "password_reset_successfully");
       // Navigate to login or home screen after successful reset
       //
     }

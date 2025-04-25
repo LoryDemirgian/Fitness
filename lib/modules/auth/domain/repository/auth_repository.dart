@@ -15,7 +15,7 @@ import '../parameters/verifyotp_parameters.dart';
 abstract class AuthRepository {
 
 
-  Future<Either<Failure, SignUpEntity>>  SignUp(SignUpParameters parameters);
+  Future<Either<Failure, void>>  signup(SignUpParameters parameters);
 
   Future<Either<Failure, ForgotPasswordEntity>> forgotPassword(ForgotPasswordParameters parameters);
 
