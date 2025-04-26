@@ -1,10 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gymify/core/constants/app_gradient.dart';
 import '../../../../core/paths/images_paths.dart';
 import '../../../../generated/locale_keys.g.dart';
-import '../components/appscaffold.dart';
+import '../components/app_image.dart';
 import '../components/positionedbutton.dart';
 import '../routes/login_route.dart';
 import '../routes/register_route.dart';
@@ -15,10 +14,8 @@ class IntroScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      hasNavBar: false, // We'll handle the navbar manually in this screen
-      hasAppBar: false, // No app bar needed for intro screen
-      gradient: AppGradient.imageGradient,
+    return AppImage(
+      image: '', // Pass an empty string since we don't want an image
       child: Column(
         children: [
           // Group image with vector and text overlaid
@@ -110,3 +107,5 @@ class IntroScreen extends StatelessWidget {
     );
   }
 }
+
+

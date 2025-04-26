@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../domain/entities/user_entity.dart'; // Import your global UserEntity
 
 class VerifyOtpEntity extends Equatable {
   final bool status;
@@ -16,22 +17,3 @@ class VerifyOtpEntity extends Equatable {
   @override
   List<Object> get props => [status, message, user, accessToken];
 }
-
-class UserEntity extends Equatable {
-  final String name ;
-  final String email;
-  final String phone;
-  final int id;
-
-  const UserEntity({
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.id,
-  });
-
-  @override
-  List<Object> get props => [name, email, phone, id];
-}
-
-//

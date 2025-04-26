@@ -13,11 +13,10 @@ abstract class AuthDataSource {
  ///edit another function 
    Future<void> signup(SignUpParameters parameters);
 
-  Future<VerifyOtpModel> verifyOtp(VerifyOtpParameters parameters);
+  Future<VerifyOtpModel> verifyotp(VerifyOtpParameters parameters);
 
-  Future<ForgotPasswordModel> ForgotPassword(
-    ForgotPasswordParameters parameters,
-  );
+   Future<void> forgetpassword(ForgotPasswordParameters parameters);
 
-  Future<ResetPasswordModel> resetPassword(ResetPasswordParameters parameters);
+  Future<ResetPasswordModel> resetpassword(ResetPasswordParameters parameters);
+
 }

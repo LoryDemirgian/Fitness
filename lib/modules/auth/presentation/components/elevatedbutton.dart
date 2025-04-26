@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomElevatedButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? backgroundColor;
   final Color? textColor;
   final double? fontSize;
@@ -13,6 +13,7 @@ class CustomElevatedButton extends StatelessWidget {
   final double? height;
   final Widget? icon;
   final bool isDisabled;
+  final bool isLoading;
 
   const CustomElevatedButton({
     Key? key,
@@ -27,6 +28,8 @@ class CustomElevatedButton extends StatelessWidget {
     this.height,
     this.icon,
     this.isDisabled = false,
+    this.isLoading = false, // Default to false
+
   }) : super(key: key);
 
   @override
@@ -36,7 +39,7 @@ class CustomElevatedButton extends StatelessWidget {
       height: height ?? 50.h, // Default height
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: isDisabled
+          backgroundColor: isDisabled || isLoading
               ? Colors.grey
               : backgroundColor ?? const Color(0xFFF612567),
           shape: RoundedRectangleBorder(

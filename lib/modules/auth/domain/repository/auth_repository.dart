@@ -17,11 +17,11 @@ abstract class AuthRepository {
 
   Future<Either<Failure, void>>  signup(SignUpParameters parameters);
 
-  Future<Either<Failure, ForgotPasswordEntity>> forgotPassword(ForgotPasswordParameters parameters);
+  Future<Either<Failure, void>> forgotPassword(ForgotPasswordParameters parameters);
 
   Future<Either<Failure, ResetPasswordEntity>> resetPassword(ResetPasswordParameters parameters);
 
-  Future<Either<Failure, VerifyOtpEntity>> verifyOtp(VerifyOtpParameters parameters);
+  Future<Either<Failure, VerifyOtpEntity>> verifyotp(VerifyOtpParameters parameters);
 
 
 

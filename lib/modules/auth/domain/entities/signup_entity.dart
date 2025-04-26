@@ -29,4 +29,3 @@ class SignUpEntity extends Equatable {
   }
 }
 
-//

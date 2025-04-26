@@ -57,7 +57,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, BaseState<VerifyOtpEntity>> {
       emit(state.loading());
 
       // Await the result of the API call
-      final result = await repository.verifyOtp(
+      final result = await repository.verifyotp(
         VerifyOtpParameters(
           phone: event.phone,
           otp: event.otp,

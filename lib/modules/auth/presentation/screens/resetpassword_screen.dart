@@ -1,4 +1,3 @@
-import 'package:gymify/core/core_component/app_button.dart';
 import 'package:gymify/core/core_component/loading_component.dart';
 import 'package:gymify/core/core_component/show_snack_bar.dart';
 import 'package:gymify/core/paths/images_paths.dart';
@@ -14,10 +13,10 @@ import '../../../../core/utils/base_state.dart';
 import '../../domain/entities/resetpassword_entity.dart';
 import '../blocs/resetpassword/resetpassword_bloc.dart';
 import '../blocs/resetpassword/resetpassword_event.dart';
-import '../components/appscaffold.dart';
-import '../components/auth_text_form_field.dart';
+import '../components/app_image.dart';
 import '../components/elevatedbutton.dart';
 import '../routes/home_route.dart';
+import '../components/text_form_filed.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -39,85 +38,106 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<ResetPasswordBloc>(),
-      child: BlocListener<ResetPasswordBloc, BaseState<ResetPasswordEntity>>(
-        listener: _resetPasswordListener,
-        child: AppScaffold(
-          backgroundImagePath: ImagesPaths.oip,
-          title: "RESET PASSWORD",
-          backRoute: null, // Using manual back button in this case
-          hasVectorInAppBar: true,
-          hasNavBar: true, // We'll handle navbar manually
-          child: BlocBuilder<ResetPasswordBloc, BaseState<ResetPasswordEntity>>(
-            builder: (context, state) {
-              return SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 30.w),
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 100.h),
-                      Row(
-                        children: [
-                          Text(
-                            "RESET PASSWORD",
-                            style: Theme.of(context).textTheme.displayLarge
-                                ?.copyWith(color: Colors.white),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 20.h),
-                      AuthTextFormField(
-                        controller: phoneController,
-                        keyboardType: TextInputType.phone,
-                        validator: AppValidator.phoneValidator,
-                      ),
-                      SizedBox(height: 15.h),
-                      AuthTextFormField(
-                        controller: otpController,
-
-                        keyboardType: TextInputType.number,
-                        validator: (value) => AppValidator.otpValidator(value),
-                      ),
-                      SizedBox(height: 15.h),
-                      AuthTextFormField(
-                        controller: newPasswordController,
-
-                        validator: AppValidator.passwordValidator,
-                      ),
-                      SizedBox(height: 15.h),
-                      AuthTextFormField(
-                        controller: confirmPasswordController,
-
-                        validator: AppValidator.passwordValidator,
-                      ),
-                      SizedBox(height: 30.h),
-                      Center(
-                        child: SizedBox(
-                          width: 200.w,
-                          height: 50.h,
-                          child: CustomElevatedButton(
-                            text: "reset_password",
-                            onPressed: () => _resetPasswordPressed(context),
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back, color: Colors.white),
+            onPressed: () => context.pop(),
+          ),
+          title: Row(
+            children: [
+              Text(
+                LocaleKeys.resend.tr(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          centerTitle: true,
+        ),
+        body: BlocListener<ResetPasswordBloc, BaseState<ResetPasswordEntity>>(
+          listener: _resetPasswordListener,
+          child: AppImage(
+            image: ImagesPaths.oip,
+            child: SafeArea(
+              child: Form(
+                key: formKey,
+                child: BlocBuilder<ResetPasswordBloc, BaseState<ResetPasswordEntity>>(
+                  builder: (context, state) {
+                    return ListView(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20.h),
+                      children: [
+                        SizedBox(height: 100.h),
+                        Text(
+                          LocaleKeys.resend.tr(),
+                          style: Theme.of(context).textTheme.displayLarge?.copyWith(color: Colors.white),
+                        ),
+                        SizedBox(height: 20.h),
+                        CustomTextField(
+                          controller: phoneController,
+                          hintText: LocaleKeys.phoneNumber.tr(),
+                          keyboardType: TextInputType.phone,
+                          validator: AppValidator.phoneValidator,
+                          isFormField: true,
+                        ),
+                        SizedBox(height: 15.h),
+                        CustomTextField(
+                          controller: otpController,
+                          hintText: LocaleKeys.otp.tr(),
+                          keyboardType: TextInputType.number,
+                          validator: AppValidator.otpValidator,
+                          isFormField: true,
+                        ),
+                        SizedBox(height: 15.h),
+                        CustomTextField(
+                          controller: newPasswordController,
+                          hintText: LocaleKeys.password.tr(),
+                          isPassword: true,
+                          validator: AppValidator.passwordValidator,
+                          isFormField: true,
+                        ),
+                        SizedBox(height: 15.h),
+                        CustomTextField(
+                          controller: confirmPasswordController,
+                          hintText: LocaleKeys.confirm.tr(),
+                          isPassword: true,
+                          validator: AppValidator.passwordValidator,
+                          isFormField: true,
+                        ),
+                        SizedBox(height: 30.h),
+                        Center(
+                          child: SizedBox(
+                            width: 200.w,
+                            height: 50.h,
+                            child: CustomElevatedButton(
+                              text:LocaleKeys.resend.tr(),
+                              onPressed: () => _resetPasswordPressed(context),
+                            ),
                           ),
                         ),
-                      ),
-                      if (state.isLoading) ...[
+                        if (state.isLoading) ...[
+                          SizedBox(height: 30.h),
+                          const LoadingComponent(),
+                        ],
                         SizedBox(height: 30.h),
-                        const LoadingComponent(),
                       ],
-                      SizedBox(height: 30.h),
-                      // Space before bottom navbar
-                    ],
-                  ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+            ),
           ),
         ),
       ),
     );
   }
+
 
   void _resetPasswordPressed(BuildContext context) {
     if (!AppValidator().checkValidateFormsKeys(forms: [formKey])) return;

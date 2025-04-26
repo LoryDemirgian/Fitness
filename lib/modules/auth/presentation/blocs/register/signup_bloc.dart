@@ -10,7 +10,7 @@ part  'signup_event.dart';
 
 class SignUpBloc extends Bloc<SignupEvent, BaseState<void>> {
   final AuthRepository signUpRepository;
-  SignUpBloc(this.signUpRepository) : super(const BaseState<SignUpEntity>()) {
+  SignUpBloc(this.signUpRepository) : super(const BaseState<void>()) {
     on<SignUpButtonTappedEvent>(_signup);
   }
 
@@ -24,6 +24,9 @@ class SignUpBloc extends Bloc<SignupEvent, BaseState<void>> {
         name: event.name,
       ),
     );
-    result.fold((l) => emit(state.error(l)), (r) => emit(state.success(r)));
+    result.fold(
+          (failure) => emit(state.error(failure)), // Error handling
+          (_) => emit(state.success("sucess")), // No data returned on success (void)
+    );
   }
 }

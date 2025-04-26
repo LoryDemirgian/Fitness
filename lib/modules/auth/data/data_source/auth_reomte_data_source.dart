@@ -22,36 +22,24 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
   }
 
   @override
-  Future<VerifyOtpModel> verifyOtp(VerifyOtpParameters parameters) async {
+
+  Future<void> forgetpassword(ForgotPasswordParameters parameters) async {
+    await ApiServices().post(
+        ApisUrls().forgotPassword, data: parameters.toJson());
+  }
+
+  @override
+  Future<VerifyOtpModel> verifyotp(VerifyOtpParameters parameters) async {
     final response = await ApiServices().post(
       ApisUrls().verifyOtp,
       data: parameters.toJson(),
     );
-
-    print("✅ RAW DATA TO PARSE: ${jsonEncode(response.data)}"); // <--- Here
-
-    print("👤 OTP Response: ${response.data}"); // Debug log
-
-    logger.d("🔐 Verify OTP Response: ${response.data}");
     return VerifyOtpModel.fromJson(response.data['data']);
   }
 
   @override
-  Future<ForgotPasswordModel> ForgotPassword(
-    ForgotPasswordParameters parameters,
-  ) async {
-    AppResponse response = await ApiServices().post(
-      ApisUrls().forgotPassword,
-      data: parameters.toJson(),
-    );
-
-    return ForgotPasswordModel.fromJson(response.data);
-  }
-
-  @override
-  Future<ResetPasswordModel> resetPassword(
-    ResetPasswordParameters parameters,
-  ) async {
+  Future<ResetPasswordModel> resetpassword(
+      ResetPasswordParameters parameters) async {
     AppResponse response = await ApiServices().post(
       ApisUrls().resetPassword,
       data: parameters.toJson(),

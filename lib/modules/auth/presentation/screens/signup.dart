@@ -12,13 +12,10 @@ import '../../../../core/services/service_locator.dart';
 import '../../../../core/utils/app_validator.dart';
 import '../../../../core/utils/base_state.dart';
 import '../blocs/register/signup_bloc.dart';
-// import '../blocs/register/signup_event.dart' show SignUpButtonTappedEvent;
-import '../components/appscaffold.dart';
 import '../components/dropdown.dart';
-import '../components/auth_text_form_field.dart';
 import '../components/elevatedbutton.dart';
+import '../components/text_form_filed.dart';
 import '../routes/verifyotp_route.dart';
-
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -39,34 +36,122 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<SignUpBloc>(),
-      child: BlocListener<SignUpBloc, BaseState<void>>(
-        listener: _testListener,
-        child: AppImage(
-          image: ImagesPaths.image,
-          child: ListView(
+      create: (context) => sl<SignUpBloc>(), // Or SignUpBloc() if not using get_it
+      child: Scaffold(
+        extendBodyBehindAppBar:true,
+        appBar: AppBar(
+         backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => context.pop(),
+          ),
+          title: Row(
             children: [
-              ////////////////
-              ///
-              ///
-              ///
-              ///
-              ///
-              ///
-              ///
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: BottomNavigationBar(items: []),
+              Text(
+                LocaleKeys.regestec.tr(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
+          ),
+          centerTitle: true,
+        ),
+        body: SafeArea( // Wrap the body inside SafeArea to prevent AppBar overlap
+          child: BlocListener<SignUpBloc, BaseState<void>>(
+            listener: _testListener,
+            child: AppImage(
+              image: ImagesPaths.oip,
+              child: Form(
+                key: formKey,
+                child: ListView(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+                  children: [
+                    CustomTextField(
+                      controller: nameController,
+                      hintText: LocaleKeys.namee.tr(),
+                      isFormField: true,
+                      validator: AppValidator.nameValidator,
+                    ),
+                    SizedBox(height: 15.h),
+                    CustomTextField(
+                      controller: emailController,
+                      hintText: LocaleKeys.emaill.tr(),
+                      isFormField: true,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) return "Empty try to add data";
+                        if (!value.contains('@') || !value.contains('.')) {
+                          return "Invalid email format";
+                        }
+                        return null;
+                      },
+                    ),
+                    SizedBox(height: 15.h),
+                    CustomTextField(
+                      controller: phoneController,
+                      hintText: LocaleKeys.phoneNumberr.tr(),
+                      keyboardType: TextInputType.phone,
+                      isFormField: true,
+                      validator: AppValidator.phoneValidator,
+                    ),
+                    SizedBox(height: 15.h),
+                    CustomTextField(
+                      controller: passwordController,
+                      hintText: LocaleKeys.passwordd.tr(),
+                      isPassword: true,
+                      isFormField: true,
+                      validator: AppValidator.passwordValidator,
+                    ),
+                    SizedBox(height: 15.h),
+                    CustomDropdownField<String>(
+                      value: selectedValue,
+                      items: dropDownItems,
+                      onChanged: (value) {
+                        setState(() {
+                          selectedValue = value!;
+                        });
+                      },
+                      icon: Icon(Icons.arrow_downward, color: Colors.black),
+                      padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 10.h),
+                    ),
+                    SizedBox(height: 20.h),
+                    Center(
+                      child: SizedBox(
+                        width: 200.w,
+                        height: 50.h,
+                        child: BlocBuilder<SignUpBloc, BaseState<void>>(
+                          builder: (context, state) {
+                            return CustomElevatedButton(
+                              text: LocaleKeys.register.tr(),
+                              isLoading: state.isLoading, // Pass loading state to button
+                              onPressed: () => _testPressed(context),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),
     );
   }
 
+
   void _testPressed(BuildContext context) {
-    if (!AppValidator().checkValidateFormsKeys(forms: [formKey])) return;
+    if (formKey.currentState == null || !formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (context.read<SignUpBloc>().state.isLoading) {
+      return;
+    }
 
     context.read<SignUpBloc>().add(
       SignUpButtonTappedEvent(
@@ -81,18 +166,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _testListener(BuildContext context, BaseState<void> state) {
     if (state.isError) {
       final errorMessage =
-          state.errorMessage?.contains('email') ?? false
-              ? 'This email is already registered'
-              : state.errorMessage?.contains('phone') ?? false
-              ? 'This phone number is already registered'
-              : 'Registration failed. Please try again';
+      state.errorMessage?.contains('email') == true
+          ? 'This email is already registered'
+          : state.errorMessage?.contains('phone') == true
+          ? 'This phone number is already registered'
+          : 'Registration failed. Please try again';
 
       showSnackBar(context, errorMessage);
     }
 
     if (state.isSuccess) {
-      context.go(VerifyOtpScreenRoute.name);
-      showSnackBar(context, 'OTP sent successfully!');
+
+        context.go(VerifyOtpScreenRoute.name);        showSnackBar(context, 'OTP sent successfully!');
+
     }
   }
+
+
 }

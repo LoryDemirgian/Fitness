@@ -1,5 +1,3 @@
-// verify_otp_event.dart
-
 import 'package:equatable/equatable.dart';
 
 sealed class VerifyOtpEvent extends Equatable {
@@ -21,4 +19,3 @@ class VerifyOtpSubmittedEvent extends VerifyOtpEvent {
   @override
   List<Object> get props => [phone, otp];
 }
-//
