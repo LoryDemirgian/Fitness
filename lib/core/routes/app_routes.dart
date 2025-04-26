@@ -25,7 +25,7 @@ import '../../modules/auth/presentation/screens/home_Screen.dart';
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: IntroRoute.name,
+    initialLocation: SignUpRoute.name,
 
     // TODO: add pages route here
     routes: [

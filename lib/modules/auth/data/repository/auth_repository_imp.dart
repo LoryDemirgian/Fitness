@@ -31,26 +31,15 @@ class AuthRepositoryImp extends AuthRepository {
     return ErrorsHandler.handleEither(() => authDataSource.forgetpassword(parameters));
   }
 
-  @override
-  Future<Either<Failure, ResetPasswordEntity>> resetPassword(
-      ResetPasswordParameters parameters, ) {
-    return ErrorsHandler.handleEither(() async {
-      final model = await authDataSource.resetpassword(parameters);
 
-      // Convert ResetPasswordModel to ResetPasswordEntity using toEntity()
-      return model; // This will return ResetPasswordEntity
-    });
+  @override
+  Future<Either<Failure, ResetPasswordEntity>> resetPassword( ResetPasswordParameters parameters) {
+    return ErrorsHandler.handleEither(() => authDataSource.resetpassword(parameters));
   }
 
 
   @override
-  Future<Either<Failure, VerifyOtpEntity>> verifyotp(
-      VerifyOtpParameters parameters,
-      ) {
-    return ErrorsHandler.handleEither(() async {
-      final model = await authDataSource.verifyotp(parameters);
-      return model;
-    });
+  Future<Either<Failure, VerifyOtpEntity>> verifyotp( VerifyOtpParameters parameters) {
+    return ErrorsHandler.handleEither(() => authDataSource.verifyotp(parameters));
   }
-
 }

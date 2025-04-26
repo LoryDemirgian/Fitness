@@ -260,23 +260,6 @@ class ForgotPasswordScreen extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => context.pop(),
-          ),
-          title: Row(
-            children: [
-              Text(
-                LocaleKeys.forgetPassword.tr(),
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          centerTitle: true,
         ),
         body: BlocListener<ForgotPasswordBloc, BaseState<void>>(
           listener: _testListener,
@@ -360,7 +343,7 @@ class ForgotPasswordScreen extends StatelessWidget {
     }
 
     if (state.isSuccess) {
-      context.go(ResetPasswordRoute.name);
+      context.pushNamed(ResetPasswordRoute.name);
 
       showSnackBar(context, 'Password reset link sent successfully!');
     }

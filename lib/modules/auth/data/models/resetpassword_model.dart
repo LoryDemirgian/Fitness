@@ -8,7 +8,7 @@ class ResetPasswordModel extends ResetPasswordEntity {
   const ResetPasswordModel({
     required bool success,
     required String message,
-    UserEntity? user,
+    UserModel? user,
     String? accessToken,
 
   }) : super(
@@ -25,7 +25,7 @@ class ResetPasswordModel extends ResetPasswordEntity {
 
     return ResetPasswordModel(
       success: data['status'] ?? false,
-      message: data['message'] ?? json['message'] ?? 'Unknown response',
+     message: data['message'] ?? json['message'] ?? 'Unknown response',
       user: userJson != null ? UserModel.fromJson(userJson) : null,
       accessToken: data['access_token'],
 

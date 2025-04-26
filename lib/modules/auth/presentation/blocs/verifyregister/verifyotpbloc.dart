@@ -41,6 +41,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 
 
+/*
 class VerifyOtpBloc extends Bloc<VerifyOtpEvent, BaseState<VerifyOtpEntity>> {
   final AuthRepository repository;
 
@@ -86,7 +87,44 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, BaseState<VerifyOtpEntity>> {
     }
   }
 }
+*/
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/utils/base_state.dart';
+import '../../../domain/entities/verifyotpentity.dart';
+import '../../../domain/parameters/verifyotp_parameters.dart';
+import '../../../domain/repository/auth_repository.dart';
+import 'verifyotpevent.dart';
+import '../../../../../core/services/cache_storage_services.dart';
+
+class VerifyOtpBloc extends Bloc<VerifyOtpEvent, BaseState<VerifyOtpEntity>> {
+  final AuthRepository repository;
+
+  VerifyOtpBloc(this.repository) : super(const BaseState<VerifyOtpEntity>()) {
+    on<VerifyOtpSubmittedEvent>(_onVerifyOtpSubmitted);
+  }
+
+  Future<void> _onVerifyOtpSubmitted(
+      VerifyOtpSubmittedEvent event,
+      Emitter<BaseState<VerifyOtpEntity>> emit,
+      ) async {
+    emit(state.loading());
+
+    // Call the repository method to verify OTP and await its result
+    final result = await repository.verifyotp(
+      VerifyOtpParameters(
+        phone: event.phone,
+        otp: event.otp,
+      ),
+    );
+
+    // Handle success or failure based on the result
+    result.fold(
+          (failure) => emit(state.error(failure)), // Handle failure
+          (success) => emit(state.success(success)), // Handle success
+    );
+  }
+}
 
 
 

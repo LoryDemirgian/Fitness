@@ -42,23 +42,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         appBar: AppBar(
          backgroundColor: Colors.transparent,
           elevation: 0,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.black),
-            onPressed: () => context.pop(),
-          ),
-          title: Row(
-            children: [
-              Text(
-                LocaleKeys.regestec.tr(),
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          centerTitle: true,
+
         ),
         body: SafeArea( // Wrap the body inside SafeArea to prevent AppBar overlap
           child: BlocListener<SignUpBloc, BaseState<void>>(

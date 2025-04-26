@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/themes/app_theme.dart'; // Import your AppTheme class
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -8,18 +8,15 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextStyle? hintStyle;
   final Color? fillColor;
-  final double? borderRadius;
   final EdgeInsetsGeometry? contentPadding;
-  final Color? borderColor;
-  final double? borderWidth;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final Function(String)? onChanged;
   final bool? enabled;
   final int? maxLines;
   final int? minLines;
-  final String? Function(String?)? validator; // Add validator parameter
-  final bool isFormField; // Add this to distinguish between TextField and TextFormField
+  final String? Function(String?)? validator;
+  final bool isFormField;
 
   const CustomTextField({
     Key? key,
@@ -29,10 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.keyboardType,
     this.hintStyle,
     this.fillColor,
-    this.borderRadius,
     this.contentPadding,
-    this.borderColor,
-    this.borderWidth,
     this.suffixIcon,
     this.prefixIcon,
     this.onChanged,
@@ -40,11 +34,13 @@ class CustomTextField extends StatelessWidget {
     this.maxLines,
     this.minLines,
     this.validator,
-    this.isFormField = false, // Default to false for backward compatibility
+    this.isFormField = false,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final themeDecoration = AppTheme().defaultInputDecoration; // summon the defaultInputDecoration
+
     if (isFormField) {
       return TextFormField(
         controller: controller,
@@ -55,7 +51,14 @@ class CustomTextField extends StatelessWidget {
         maxLines: maxLines ?? 1,
         minLines: minLines,
         validator: validator,
-        decoration: _buildInputDecoration(context),
+        decoration: themeDecoration.copyWith(
+          hintText: hintText,
+          hintStyle: hintStyle ?? themeDecoration.hintStyle,
+          fillColor: fillColor ?? themeDecoration.fillColor,
+          contentPadding: contentPadding ?? themeDecoration.contentPadding,
+          suffixIcon: suffixIcon,
+          prefixIcon: prefixIcon,
+        ),
       );
     }
 
@@ -67,41 +70,14 @@ class CustomTextField extends StatelessWidget {
       enabled: enabled,
       maxLines: maxLines ?? 1,
       minLines: minLines,
-      decoration: _buildInputDecoration(context),
-    );
-  }
-
-  InputDecoration _buildInputDecoration(BuildContext context) {
-    return InputDecoration(
-      filled: true,
-      fillColor: fillColor ?? Colors.white,
-      hintText: hintText,
-      hintStyle: hintStyle ??
-          Theme.of(context).textTheme.headlineSmall?.copyWith(
-            color: Colors.black,
-            fontSize: 18.sp,
-          ),
-      contentPadding: contentPadding ?? EdgeInsets.symmetric(vertical: 20, horizontal: 15),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(borderRadius ?? 30.0),
+      decoration: themeDecoration.copyWith(
+        hintText: hintText,
+        hintStyle: hintStyle ?? themeDecoration.hintStyle,
+        fillColor: fillColor ?? themeDecoration.fillColor,
+        contentPadding: contentPadding ?? themeDecoration.contentPadding,
+        suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(borderRadius ?? 30.0),
-        borderSide: BorderSide(
-          color: borderColor ?? Colors.white,
-          width: borderWidth ?? 2,
-        ),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(borderRadius ?? 30.0),
-        borderSide: BorderSide(
-          color: borderColor ?? Colors.white,
-          width: borderWidth ?? 2,
-        ),
-      ),
-      suffixIcon: suffixIcon,
-      prefixIcon: prefixIcon,
-      errorMaxLines: 2, // Add this to prevent overflow of error messages
     );
   }
 }

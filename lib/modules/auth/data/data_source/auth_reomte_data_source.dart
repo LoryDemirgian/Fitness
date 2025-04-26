@@ -10,9 +10,7 @@ import '../../domain/parameters/forgotpasswordparameters.dart';
 import '../../domain/parameters/resetpassword_parameters.dart';
 import '../../domain/parameters/signup_parameters.dart';
 import '../../domain/parameters/verifyotp_parameters.dart';
-import '../models/forgotpassword_model.dart';
 import '../models/resetpassword_model.dart';
-import '../models/signup_model.dart' show SignUpModel;
 import '../models/verifyotpmodel.dart';
 
 class AuthRemoteDataSourceImp extends AuthDataSource {
@@ -37,6 +35,10 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
     return VerifyOtpModel.fromJson(response.data['data']);
   }
 
+
+
+
+
   @override
   Future<ResetPasswordModel> resetpassword(
       ResetPasswordParameters parameters) async {
@@ -45,5 +47,6 @@ class AuthRemoteDataSourceImp extends AuthDataSource {
       data: parameters.toJson(),
     );
     return ResetPasswordModel.fromJson(response.data);
+
   }
 }
