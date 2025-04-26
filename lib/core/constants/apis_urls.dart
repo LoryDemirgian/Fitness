@@ -27,7 +27,7 @@ class ApisUrls {
       printLog("Base URL: $_baseUrl");
     } catch (e) {
       printLog("Error in base url init: $e");
-      _baseUrl = 'https://fakestoreapi.com'; // TODO: implement your url
+      _baseUrl = 'http://127.0.0.1:8000/api'; // TODO: implement your url
     }
   }
 
@@ -41,8 +41,13 @@ class ApisUrls {
   String baseImagesUrl(String url) => '$_baseImagesUrl/$url';
 
   /// Auth Feature APIs
-  String get login => '$_baseApiUrl/auth/login';
-  String get register => '$_baseApiUrl/auth/signUp';
+  //String get login => '$_baseApiUrl/auth/login';
+ // String get register => '$_baseApiUrl/auth/signUp';
+  String get signup => '$_baseApiUrl/auth/register/send-otp';
+  String get verifyOtp => '$_baseApiUrl/auth/register/verify';
+  String get forgotPassword=> '$_baseApiUrl/auth/forgot-password';
+  String get resetPassword=> '$_baseApiUrl/auth/reset-password';
+
   String get refreshToken =>
       '$_baseApiUrl/auth/refreshToken'; // TODO: implement your refresh token end point
 

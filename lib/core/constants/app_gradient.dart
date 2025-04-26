@@ -11,12 +11,27 @@ import 'app_colors.dart';
 ///     end: Alignment.bottomLeft,
 ///   );
 
-class AppGradients {
-
+class AppGradient {
   // TODO: customize your gradents
   static const LinearGradient gradientName = LinearGradient(
     colors: [AppColors.black, AppColors.white],
     begin: Alignment.bottomCenter,
     end: Alignment.bottomLeft,
+  );
+
+  static const LinearGradient imageGradient = LinearGradient(
+    begin: Alignment.topLeft, // or any direction
+    end: Alignment.bottomRight,
+
+    stops: [
+      0.0, // 0%
+      0.19, // 19%
+      1.0, // 100%
+    ],
+    colors: [
+      AppColors.gradientColor1,
+      AppColors.gradientColor2,
+      AppColors.gradientColor3,
+    ],
   );
 }

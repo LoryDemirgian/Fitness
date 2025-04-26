@@ -13,4 +13,14 @@
 class ImagesPaths {
   static const String _baseSvgsPath = 'assets/images';
   static const String image = '$_baseSvgsPath/image.png';
+  static const String Group = '$_baseSvgsPath/Group 1.png';
+  static const String vector1 = '$_baseSvgsPath/Vector 1.png';
+  static const String vector2 = '$_baseSvgsPath/Vector 1 (1).png';
+  static const String navbar = '$_baseSvgsPath/Rectangle 2.png';
+  static const String arrow = '$_baseSvgsPath/Arrow.png';
+  static const String oip = '$_baseSvgsPath/OIP (1) 1.png';
+  static const String oip1 = '$_baseSvgsPath/OIP 1.png';
+  static const String bottombar = '$_baseSvgsPath/Rectangle .png';
+
+
 }

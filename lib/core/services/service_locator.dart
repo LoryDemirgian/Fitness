@@ -1,17 +1,14 @@
 import 'package:gymify/modules/auth/data/data_source/auth_data_source.dart';
-import 'package:gymify/modules/auth/data/data_source/auth_remote_data_source_imp.dart';
-import 'package:gymify/modules/auth/data/repository/auth_repository_imp.dart';
-import 'package:gymify/modules/auth/domain/repository/auth_repository.dart';
-import 'package:gymify/modules/auth/presentation/blocs/login/login_bloc.dart';
-import 'package:gymify/modules/auth/presentation/blocs/register/register_bloc.dart';
-import 'package:gymify/modules/home/data/data_source/home_data_source.dart';
-import 'package:gymify/modules/home/data/data_source/home_data_source_imp.dart';
-import 'package:gymify/modules/home/data/repository/home_repository_imp.dart';
-import 'package:gymify/modules/home/domain/repository/home_repository.dart';
-import 'package:gymify/modules/home/presentation/blocs/home_bloc/home_bloc.dart';
-import 'package:gymify/modules/home/presentation/blocs/items_pagination_bloc/items_pagination_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logger/logger.dart';
+import '../../modules/auth/data/data_source/auth_reomte_data_source.dart';
+import '../../modules/auth/data/repository/auth_repository_imp.dart';
+import '../../modules/auth/domain/repository/auth_repository.dart';
+import '../../modules/auth/presentation/blocs/forgotpassword/forgotpassword_bloc.dart';
+import '../../modules/auth/presentation/blocs/register/signup_bloc.dart';
+import '../../modules/auth/presentation/blocs/resetpassword/resetpassword_bloc.dart';
+import '../../modules/auth/presentation/blocs/verifyregister/verifyotpbloc.dart';
+
 
 final sl = GetIt.instance;
 final Logger logger = Logger();
@@ -41,17 +38,30 @@ class ServicesLocator {
 
   void init() {
     //// BLOCS
-    sl.registerFactory(() => LoginBloc(sl()));
-    sl.registerFactory(() => RegisterBloc(sl()));
-    sl.registerFactory(() => HomeBloc(sl()));
-    sl.registerFactory(() => ItemsPaginationBloc(sl()));
+
+    sl.registerFactory(() => ForgotPasswordBloc(sl()));
+    sl.registerFactory(() => SignUpBloc(sl()));
+    sl.registerFactory(() => VerifyOtpBloc(sl()));
+    sl.registerFactory(() => ResetPasswordBloc(sl()));
+
+
 
     //// REPOSITORIES
+
+
+    //new repositores
     sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImp(sl()));
-    sl.registerLazySingleton<HomeRepository>(() => HomeRepositoryImp(sl()));
+
+
+
+
+
 
     //// DATA SOURCES
     sl.registerLazySingleton<AuthDataSource>(() => AuthRemoteDataSourceImp());
-    sl.registerLazySingleton<HomeDataSource>(() => HomeDataSourceImp());
+
+
+
+
   }
 }

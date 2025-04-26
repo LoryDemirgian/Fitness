@@ -1,10 +1,28 @@
-import 'package:gymify/core/errors/failure.dart';
-import 'package:gymify/modules/auth/domain/entities/user_entity.dart';
-import 'package:gymify/modules/auth/domain/parameters/login_parameters.dart';
-import 'package:gymify/modules/auth/domain/parameters/register_parameters.dart';
+
+
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/errors/failure.dart';
+import '../entities/forgotpasswordentity.dart';
+import '../entities/resetpassword_entity.dart';
+import '../entities/signup_entity.dart';
+import '../entities/verifyotpentity.dart';
+import '../parameters/forgotpasswordparameters.dart';
+import '../parameters/resetpassword_parameters.dart';
+import '../parameters/signup_parameters.dart';
+import '../parameters/verifyotp_parameters.dart';
+
 abstract class AuthRepository {
-  Future<Either<Failure, UserEntity>> login(LoginParameters parameters);
-  Future<Either<Failure, UserEntity>> register(RegisterParameters parameters);
+
+
+  Future<Either<Failure, void>>  signup(SignUpParameters parameters);
+
+  Future<Either<Failure, void>> forgotPassword(ForgotPasswordParameters parameters);
+
+  Future<Either<Failure, ResetPasswordEntity>> resetPassword(ResetPasswordParameters parameters);
+
+  Future<Either<Failure, VerifyOtpEntity>> verifyotp(VerifyOtpParameters parameters);
+
+
+
 }
