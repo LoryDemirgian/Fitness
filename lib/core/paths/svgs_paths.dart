@@ -19,4 +19,5 @@ class SvgsPaths {
   static const String userName = '$_baseSvgsPath/userName.svg';
   static const String lock = '$_baseSvgsPath/lock.svg';
   static const String mobile = '$_baseSvgsPath/mobile.svg';
+  static const String categories  = '$_baseSvgsPath/categories.svg';
 }

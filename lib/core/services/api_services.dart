@@ -28,21 +28,27 @@ class ApiServices {
     String? contentType,
   }) async {
     logger.d(
-        "============== POST METHOD ================= \n URL: ($url) \n Parameters: $data");
+      "============== POST METHOD ================= \n URL: ($url) \n Parameters: $data",
+    );
     return ErrorsHandler.exceptionThrower(
       () => Dio().post(
         url,
         data: data,
-        options: Options(headers: headers ?? AppHeaders().baseHeaders),
+        options: Options(headers: headers ?? AppHeaders().baseHeaders,
+        ),
       ),
     );
   }
 
   // on put request
-  Future<AppResponse> put(String url,
-      {Map<String, dynamic>? headers, Object? data}) async {
+  Future<AppResponse> put(
+    String url, {
+    Map<String, dynamic>? headers,
+    Object? data,
+  }) async {
     logger.d(
-        "============== PUT METHOD ================= \n URL: ($url) \n Parameters: $data");
+      "============== PUT METHOD ================= \n URL: ($url) \n Parameters: $data",
+    );
     return ErrorsHandler.exceptionThrower(
       () => Dio().put(
         url,
@@ -53,10 +59,14 @@ class ApiServices {
   }
 
   // on delete request
-  Future<AppResponse> delete(String url,
-      {Map<String, dynamic>? headers, Object? data}) async {
+  Future<AppResponse> delete(
+    String url, {
+    Map<String, dynamic>? headers,
+    Object? data,
+  }) async {
     logger.d(
-        "============== DELETE METHOD ================= \n URL: ($url) \n Parameters: $data");
+      "============== DELETE METHOD ================= \n URL: ($url) \n Parameters: $data",
+    );
     return ErrorsHandler.exceptionThrower(
       () => Dio().delete(
         url,
@@ -67,14 +77,19 @@ class ApiServices {
   }
 
   // on get request
-  Future<AppResponse> get(String url,
-      {Map<String, dynamic>? headers, Object? data}) async {
+  Future<AppResponse> get(
+    String url, {
+    Map<String, dynamic>? headers,
+    Object? data,
+  }) async {
     logger.d(
-        "============== GET METHOD ================= \n URL: ($url) \n Parameters: $data");
+      "============== GET METHOD ================= \n URL: ($url) \n Parameters: $data",
+    );
     return ErrorsHandler.exceptionThrower(
       () => Dio().get(
         url,
-        options: Options(headers: headers ?? AppHeaders().baseHeaders),
+        options: Options(headers: headers ?? AppHeaders().baseHeaders ,
+        ),
         data: data,
       ),
     );

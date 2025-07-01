@@ -283,5 +283,9 @@ abstract class  LocaleKeys {
   static const checkWhatsappForVerificationCode = 'checkWhatsappForVerificationCode';
   static const didntReceiveCodeResend = 'didntReceiveCodeResend';
   static const verifyOtp = 'verifyOtp';
+  static const posts = 'posts';
+  static const greetingMorning = 'greetingMorning';
+  static const greetingAfternoon = 'greetingAfternoon';
+  static const greetingEvening = 'greetingEvening';
 
 }

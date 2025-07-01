@@ -278,7 +278,11 @@
     "confirmPassword":"Confirm Password",
     "checkWhatsappForVerificationCode":"Check your WhatsApp for the verification code",
     "didntReceiveCodeResend":"Didn’t receive the code? Resend again",
-    "verifyOtp":"Verify Otp"
+    "verifyOtp":"Verify Otp",
+    "posts":"Posts",
+        "greetingMorning": "Good morning",
+    "greetingAfternoon": "Hello !",
+    "greetingEvening": "Good evening"
 
 
 }

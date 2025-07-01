@@ -176,6 +176,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       RegisterEvent(
         email: emailController.text,
         password: passwordController.text,
+        confirmPassword: confirmPasswordController.text,
         phone: phoneController.text,
         name: nameController.text,
       ),

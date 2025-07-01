@@ -32,6 +32,7 @@ class AppColors {
   static const accountsComponentColor = Color(0XFFF3F3F3);
   static const yellow = Colors.yellow;
   static const grey3 = Color(0xff7D848D);
+  static const helloFontColor = Color(0xff90A5B4);
 
   static const phoneNumberInAccountsComponentColor = Color(0xFF37353A);
   static const activatedComponentColor = Color(0xFF4AC064);

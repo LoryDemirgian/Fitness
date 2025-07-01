@@ -5,12 +5,13 @@ class RegisterParameters extends BaseParameters {
   final String password;
   final String phone;
   final String name;
-
+  final String confirmPassword;
   const RegisterParameters({
     required this.email,
     required this.password,
     required this.phone,
     required this.name,
+    required this.confirmPassword,
   });
 
   @override
@@ -19,6 +20,7 @@ class RegisterParameters extends BaseParameters {
     "password": password,
     "name": name,
     "phone": phone,
+    "password_confirmation": confirmPassword,
   };
 
   @override

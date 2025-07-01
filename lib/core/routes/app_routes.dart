@@ -23,7 +23,7 @@ import 'package:gymify/modules/home/presentation/routes/home_route.dart';
 
 class AppRoutes {
   static final router = GoRouter(
-    initialLocation: IntroRoute.name,
+    initialLocation: HomeRoute.name,
 
     // TODO: add pages route here
     routes: [

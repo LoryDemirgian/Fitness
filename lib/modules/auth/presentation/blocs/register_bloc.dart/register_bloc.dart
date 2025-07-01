@@ -23,6 +23,7 @@ class RegisterBloc extends Bloc<RegisterEvent, BaseState<RegisterEntity>> {
         password: event.password,
         phone: event.phone,
         name: event.name,
+        confirmPassword: event.confirmPassword,
       ),
     );
     result.fold((l) => emit(state.error(l)), (r) => emit(state.success(r)));

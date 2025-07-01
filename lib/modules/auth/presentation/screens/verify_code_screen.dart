@@ -155,7 +155,7 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
       showSnackBar(context, state.errorMessage);
     }
     if (state.isSuccess) {
-      showSnackBar(context, state.data!.message);
+      // showSnackBar(context, state.data!.message);
       context.pushNamed(HomeRoute.name);
     }
   }

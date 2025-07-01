@@ -3,6 +3,7 @@ part of 'register_bloc.dart';
 class RegisterEvent extends Equatable {
   final String email;
   final String password;
+  final String confirmPassword;
   final String phone;
   final String name;
 
@@ -11,6 +12,7 @@ class RegisterEvent extends Equatable {
     required this.password,
     required this.phone,
     required this.name,
+    required this.confirmPassword,
   });
 
   @override

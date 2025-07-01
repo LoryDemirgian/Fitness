@@ -294,7 +294,11 @@ class CodegenLoader extends AssetLoader{
   "confirmPassword": "Confirm Password",
   "checkWhatsappForVerificationCode": "Check your WhatsApp for the verification code",
   "didntReceiveCodeResend": "Didn’t receive the code? Resend again",
-  "verifyOtp": "Verify Otp"
+  "verifyOtp": "Verify Otp",
+  "posts": "Posts",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Hello !",
+  "greetingEvening": "Good evening"
 };
 static const Map<String,dynamic> _ar_SY = {
   "noInternetConnection": "لا يوجد اتصال حاول لاحقاً",
@@ -577,7 +581,11 @@ static const Map<String,dynamic> _ar_SY = {
   "confirmPassword": "تأكيد كلمة المرور",
   "checkWhatsappForVerificationCode": "تحقق من واتساب للحصول على رمز التحقق",
   "didntReceiveCodeResend": "لم يصلك الرمز؟ أعد الإرسال",
-  "verifyOtp": "رمز التحقق"
+  "verifyOtp": "رمز التحقق",
+  "posts": "Posts",
+  "greetingMorning": "صباح الخير",
+  "greetingAfternoon": "مرحبًا",
+  "greetingEvening": "مساء الخير"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"en_US": _en_US, "ar_SY": _ar_SY};
 }

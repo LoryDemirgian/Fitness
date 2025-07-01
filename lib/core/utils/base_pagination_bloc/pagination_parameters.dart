@@ -4,7 +4,7 @@ abstract class PaginationParameters extends BaseParameters {
   final int skipCount;
   final int maxResultCount;
 
-   const PaginationParameters({
+  const PaginationParameters({
     required this.skipCount,
     required this.maxResultCount,
   });
@@ -13,8 +13,5 @@ abstract class PaginationParameters extends BaseParameters {
   Map<String, dynamic> toJson();
 
   @override
-  List<Object> get props => [
-        skipCount,
-        maxResultCount,
-      ];
+  List<Object> get props => [skipCount, maxResultCount];
 }
