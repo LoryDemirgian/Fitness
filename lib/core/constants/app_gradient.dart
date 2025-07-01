@@ -25,13 +25,25 @@ class AppGradient {
 
     stops: [
       0.0, // 0%
-      0.19, // 19%
-      1.0, // 100%
+      0.13, // 19%
+      0.25,
+      0.5,
+      0.75,
+      1,
     ],
     colors: [
       AppColors.gradientColor1,
       AppColors.gradientColor2,
       AppColors.gradientColor3,
+      AppColors.gradientColor4,
+      AppColors.gradientColor5,
+      AppColors.gradientColor6,
     ],
+  );
+
+  static const LinearGradient textGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [AppColors.textGradientColor1, AppColors.textGradientColor2],
   );
 }

@@ -27,10 +27,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   // TODO: customize your Colors
 
-  static const primary = Color(0XFFFF7600);
+  static const primary = Color(0XFF612567);
   static const borderLiquidCircularProgressIndicatorColor = Color(0XFFB6DEFF);
   static const accountsComponentColor = Color(0XFFF3F3F3);
   static const yellow = Colors.yellow;
+  static const grey3 = Color(0xff7D848D);
 
   static const phoneNumberInAccountsComponentColor = Color(0xFF37353A);
   static const activatedComponentColor = Color(0xFF4AC064);
@@ -58,7 +59,7 @@ class AppColors {
   static const Color financialStatementPaymentColor = Color(0xff06BD62);
   static const Color financialStatementCreditColor = Color(0xFF3191FF);
   static const Color attachColor = Color(0xFF979797);
-
+  static const dropDownColor = Color(0xffE4E3E3);
   static const Color green = Color(0xFF4CAF50);
   static const Color darkGrey = Color(0xFFB1B1B1);
 
@@ -81,9 +82,17 @@ class AppColors {
   static const Color subscribeNow = Color(0XffFF7600);
   static const Color changeSpeedDescription = Color(0x7F454545);
   static const Color subscriptionManagementColor = Color(0xFFF3F3F3);
-  static const Color gradientColor1 = Color.fromRGBO(255, 255, 255, 0.69);
-  static const Color gradientColor2 = Color.fromRGBO(106, 159, 204, 0.69);
-  static const Color gradientColor3 = Color.fromRGBO(150, 34, 110, 0.69);
+  static const Color textGradientColor1 = Color(0xff6997C6);
+  static const Color textGradientColor2 = Color(0xff300B23);
+  static const Color verifyShadowColor = Color.fromRGBO(148, 148, 148, 0.1);
+
+  static const Color gradientColor1 = Color.fromRGBO(0, 0, 0, 0.2);
+  static const Color gradientColor2 = Color.fromRGBO(177, 183, 205, 0.27);
+  static const Color gradientColor3 = Color.fromRGBO(123, 135, 178, 0.35);
+  static const Color gradientColor4 = Color.fromRGBO(114, 102, 153, 0.4);
+  static const Color gradientColor5 = Color.fromRGBO(106, 70, 128, 0.64);
+  static const Color gradientColor6 = Color.fromRGBO(97, 37, 103, 0.79);
+  static const Color textFormFiledBorder = Color.fromRGBO(0, 0, 0, 0.47);
 
   static const Color textGrey = Color(0xFFA89E9E);
 

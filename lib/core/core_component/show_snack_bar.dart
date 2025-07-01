@@ -5,10 +5,7 @@ import 'package:flutter/material.dart';
 void showSnackBar(BuildContext context, String message) async {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      content: Text(
-        message,
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
+      content: Text(message, style: Theme.of(context).textTheme.bodyMedium),
       duration: const Duration(seconds: 4),
       action: SnackBarAction(
         label: "close",

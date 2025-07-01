@@ -11,13 +11,11 @@ class AppHeaders {
   AppHeaders._();
   factory AppHeaders() => _instance ??= AppHeaders._();
 
-// TODO : customize your Header
+  // TODO : customize your Header
   Map<String, String> get baseHeaders => {
-        if (CacheStorageServices().hasToken)
-          "Authorization": "Bearer ${CacheStorageServices().token}",
-        "Content-Type": "application/json",
-        "language": "en",
-        "app": "android",
-        "version": "1.2.0",
-      };
+    if (CacheStorageServices().hasToken)
+      "Authorization": "Bearer ${CacheStorageServices().token}",
+    "Content-Type": "application/json",
+    "Accept": "*/*",
+  };
 }

@@ -1,14 +1,12 @@
 import 'package:gymify/modules/auth/data/data_source/auth_data_source.dart';
 import 'package:get_it/get_it.dart';
+import 'package:gymify/modules/auth/data/data_source/auth_remote_data_source_imp.dart';
+import 'package:gymify/modules/auth/presentation/blocs/login_bloc/login_bloc.dart';
+import 'package:gymify/modules/auth/presentation/blocs/register_bloc.dart/register_bloc.dart';
+import 'package:gymify/modules/auth/presentation/blocs/verify_otp_bloc/verify_otp_bloc.dart';
 import 'package:logger/logger.dart';
-import '../../modules/auth/data/data_source/auth_reomte_data_source.dart';
 import '../../modules/auth/data/repository/auth_repository_imp.dart';
 import '../../modules/auth/domain/repository/auth_repository.dart';
-import '../../modules/auth/presentation/blocs/forgotpassword/forgotpassword_bloc.dart';
-import '../../modules/auth/presentation/blocs/register/signup_bloc.dart';
-import '../../modules/auth/presentation/blocs/resetpassword/resetpassword_bloc.dart';
-import '../../modules/auth/presentation/blocs/verifyregister/verifyotpbloc.dart';
-
 
 final sl = GetIt.instance;
 final Logger logger = Logger();
@@ -39,29 +37,18 @@ class ServicesLocator {
   void init() {
     //// BLOCS
 
-    sl.registerFactory(() => ForgotPasswordBloc(sl()));
-    sl.registerFactory(() => SignUpBloc(sl()));
+    sl.registerFactory(() => LoginBloc(sl()));
+    sl.registerFactory(() => RegisterBloc(sl()));
+    // sl.registerFactory(() => SignUpBloc(sl()));
     sl.registerFactory(() => VerifyOtpBloc(sl()));
-    sl.registerFactory(() => ResetPasswordBloc(sl()));
-
-
+    // sl.registerFactory(() => ResetPasswordBloc(sl()));
 
     //// REPOSITORIES
-
 
     //new repositores
     sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImp(sl()));
 
-
-
-
-
-
     //// DATA SOURCES
     sl.registerLazySingleton<AuthDataSource>(() => AuthRemoteDataSourceImp());
-
-
-
-
   }
 }

@@ -7,149 +7,107 @@ class AppTheme {
   AppTheme._();
   factory AppTheme() => _instance ??= AppTheme._();
 
-  static const String _fontFamily = 'InknutAntiqua'; // Updated font family
-
-  // Define the default input decoration as a getter
-  InputDecoration get defaultInputDecoration => InputDecoration(
-    filled: true,
-    fillColor: Colors.white,
-    contentPadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30.r),
-      borderSide: BorderSide.none,
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30.r),
-      borderSide: BorderSide(color: Colors.white, width: 2.0.w),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30.r),
-      borderSide: BorderSide(color: AppColors.black, width: 2.0.w),
-    ),
-    errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30.r),
-      borderSide: BorderSide(color: Colors.black, width: 2.0.w),
-    ),
-    focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(30.r),
-      borderSide: BorderSide(color: Colors.black, width: 2.0.w),
-    ),
-    errorMaxLines: 2,
-    errorStyle: TextStyle(fontSize: 12.sp, color: Colors.black),
-    isDense: true,
-    hintStyle: TextStyle(
-      color: AppColors.black,
-      fontSize: 18.sp,
-      fontWeight: FontWeight.w500,
-      fontFamily: _fontFamily,
-    ),
-  );
+  static const String _fontFamily = 'Roboto '; // Updated font family
 
   final lightTheme = ThemeData.light().copyWith(
-    primaryColor: AppColors.black,
+    primaryColorLight: AppColors.primary,
     brightness: Brightness.light,
+    primaryColor: AppColors.primary,
     textTheme: TextTheme(
-      // Display Styles
       displayLarge: TextStyle(
         fontSize: 20.sp,
-        fontWeight: FontWeight.w600, // SemiBold
+        fontWeight: FontWeight.w600,
         color: AppColors.black,
         fontFamily: _fontFamily,
       ),
       displayMedium: TextStyle(
         fontSize: 16.sp,
-        color: AppColors.changeSpeedDescription,
+        color: AppColors.blackAccent,
         fontFamily: _fontFamily,
-        fontWeight: FontWeight.w500, // Medium
+        fontWeight: FontWeight.w500,
       ),
       displaySmall: TextStyle(
         fontSize: 17.sp,
         color: AppColors.fontLiteBlackColor,
         fontFamily: _fontFamily,
-        fontWeight: FontWeight.w400, // Regular
       ),
-
-      // Headline Styles
       headlineLarge: TextStyle(
         fontSize: 17.sp,
-        fontWeight: FontWeight.w700, // Bold
-        color: AppColors.subscribeNow,
+        fontWeight: FontWeight.bold,
+        color: AppColors.black,
         fontFamily: _fontFamily,
       ),
       headlineMedium: TextStyle(
         fontSize: 24.sp,
-        fontWeight: FontWeight.w600, // SemiBold
-        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w600,
+        color: AppColors.black,
         fontFamily: _fontFamily,
       ),
       headlineSmall: TextStyle(
-        fontSize: 22.sp,
-        fontWeight: FontWeight.w700, // Bold
-        color: AppColors.loginFontColor,
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w600,
+        color: AppColors.black,
         fontFamily: _fontFamily,
       ),
 
-      // Label Styles
+      ///
       labelLarge: TextStyle(
         fontSize: 18.sp,
-        fontWeight: FontWeight.w600, // SemiBold
+        fontWeight: FontWeight.w600,
         color: AppColors.fontLiteBlackColor,
         fontFamily: _fontFamily,
-      ),
+      ), // in dialog
       labelMedium: TextStyle(
-        fontSize: 16.sp,
-        color: AppColors.servicesItemDescriptionFontColor,
-        fontWeight: FontWeight.w500, // Medium
-        fontFamily: _fontFamily,
-      ),
-      labelSmall: TextStyle(
-        fontSize: 14.sp,
-        color: AppColors.blueForFontBalanceComponent,
-        fontWeight: FontWeight.w500, // Medium
+        fontSize: 15.sp,
+        color: AppColors.black,
+        fontWeight: FontWeight.w500,
         fontFamily: _fontFamily,
       ),
 
-      // Title Styles
+      ///
+      labelSmall: TextStyle(
+        fontSize: 14.sp,
+        color: AppColors.black,
+        fontWeight: FontWeight.w500,
+        fontFamily: _fontFamily,
+      ),
       titleLarge: TextStyle(
         fontSize: 22.sp,
-        fontWeight: FontWeight.w500, // Medium
-        color: AppColors.servicesItemFontColor,
+        fontWeight: FontWeight.w500,
+        color: AppColors.black,
         fontFamily: _fontFamily,
       ),
       titleMedium: TextStyle(
         fontSize: 20.sp,
-        fontWeight: FontWeight.w500, // Medium
-        color: AppColors.fontLiteBlackColor,
+        fontWeight: FontWeight.w500,
+        color: AppColors.black,
         fontFamily: _fontFamily,
       ),
       titleSmall: TextStyle(
-        fontSize: 15.sp,
-        color: AppColors.fontLiteBlackColor,
-        fontWeight: FontWeight.w600, // SemiBold
+        fontSize: 18.sp,
+        color: AppColors.black,
+        fontWeight: FontWeight.w600,
         fontFamily: _fontFamily,
       ),
-
-      // Body Styles
       bodyLarge: TextStyle(
         fontSize: 16.sp,
-        color: AppColors.fontLiteBlackColor,
-        fontWeight: FontWeight.w600, // SemiBold
+        color: AppColors.black,
+        fontWeight: FontWeight.w600,
         fontFamily: _fontFamily,
       ),
       bodyMedium: TextStyle(
         fontSize: 14.sp,
-        color: AppColors.fontLiteBlackColor,
-        fontWeight: FontWeight.w500, // Medium
+        color: AppColors.white,
+        fontWeight: FontWeight.w700,
         fontFamily: _fontFamily,
       ),
       bodySmall: TextStyle(
         fontSize: 12.sp,
-        color: AppColors.fontLiteBlackColor,
-        fontWeight: FontWeight.w500, // Medium
+        color: AppColors.black,
+        fontWeight: FontWeight.w500,
         fontFamily: _fontFamily,
       ),
     ),
-    // Other Theme Properties
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
       elevation: 0,
@@ -157,32 +115,42 @@ class AppTheme {
       toolbarTextStyle: TextStyle(
         color: AppColors.black,
         fontSize: 14.sp,
-        fontWeight: FontWeight.w700, // Bold
-        fontFamily: _fontFamily,
+        fontWeight: FontWeight.bold,
       ),
     ),
-
     scaffoldBackgroundColor: AppColors.white,
-/////////////////////////////////
-/////here you can edit for textField 
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
+      iconColor: AppColors.darkGrey,
       hintStyle: TextStyle(
-        color: AppColors.hintColor,
+        color: AppColors.black,
         fontFamily: _fontFamily,
-        fontSize: 18.sp,
-        fontWeight: FontWeight.w500, // Medium
+        fontSize: 14,
+
+        fontWeight: FontWeight.w500,
+      ),
+      suffixIconColor: AppColors.black,
+      prefixIconColor: AppColors.black,
+      filled: true,
+      fillColor: AppColors.white,
+      focusColor: AppColors.black,
+      border: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.textFormFiledBorder),
+        borderRadius: BorderRadius.all(Radius.circular(30)),
       ),
 
-      // ... other input decoration properties
+      labelStyle: TextStyle(color: AppColors.green),
+      errorStyle: TextStyle(color: AppColors.red),
+      counterStyle: TextStyle(color: AppColors.black),
+      isDense: true,
+      helperStyle: TextStyle(color: AppColors.black),
+      suffixStyle: TextStyle(color: AppColors.black),
+      prefixStyle: TextStyle(color: AppColors.black),
     ),
-
     buttonTheme: const ButtonThemeData(buttonColor: AppColors.green),
-
     snackBarTheme: SnackBarThemeData(
-      contentTextStyle: TextStyle(
-        color: AppColors.white,
-        fontFamily: _fontFamily,
-      ),
+      backgroundColor: AppColors.primary.withOpacity(0.8),
+      contentTextStyle: const TextStyle(color: AppColors.white),
+      actionTextColor: AppColors.white,
     ),
   );
 }

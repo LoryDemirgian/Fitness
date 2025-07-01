@@ -113,8 +113,8 @@ abstract class  LocaleKeys {
   static const rejected = 'rejected';
   static const completed = 'completed';
   static const pending = 'pending';
-  static const chargedSuccessfully = 'chargedSuccessfully';
   static const registerStatus = 'registerStatus';
+  static const chargedSuccessfully = 'chargedSuccessfully';
   static const orderNumber = 'orderNumber';
   static const orderDate = 'orderDate';
   static const orderStatus = 'orderStatus';
@@ -220,8 +220,8 @@ abstract class  LocaleKeys {
   static const modifyTheFriendName = 'modifyTheFriendName';
   static const friendUpdated = 'friendUpdated';
   static const searchForFriendByName = 'searchForFriendByName';
-  static const searchForFriendByNumber = 'searchForFriendByNumber';
   static const searchForFriendByNameOrPhoneNumber = 'searchForFriendByNameOrPhoneNumber';
+  static const searchForFriendByNumber = 'searchForFriendByNumber';
   static const areYouSureToCompleteThePaymentProcess = 'areYouSureToCompleteThePaymentProcess';
   static const theCameraCannotBeOpenedDueToLackOfPermissions = 'theCameraCannotBeOpenedDueToLackOfPermissions';
   static const scanTheQrCodeThatAppears = 'scanTheQrCodeThatAppears';
@@ -249,9 +249,9 @@ abstract class  LocaleKeys {
   static const activate = 'activate';
   static const areYouSureYouWantToDeactivateThisPaymentUrl = 'areYouSureYouWantToDeactivateThisPaymentUrl';
   static const areYouSureYouWantToActivateThisPaymentUrl = 'areYouSureYouWantToActivateThisPaymentUrl';
-  static const serialNumber = 'serialNumber';
   static const subscriptionStart = 'subscriptionStart';
   static const subscriptionEnd = 'subscriptionEnd';
+  static const serialNumber = 'serialNumber';
   static const posUpdatedSuccessfully = 'posUpdatedSuccessfully';
   static const introText = 'introText';
   static const getStarted = 'getStarted';
@@ -261,12 +261,27 @@ abstract class  LocaleKeys {
   static const patient = 'patient';
   static const healthyCommunityGym = 'healthyCommunityGym';
   static const regestec = 'regestec';
-  static const signIn = 'signIn';
   static const namee = 'namee';
   static const emaill = 'emaill';
   static const phoneNumberr = 'phoneNumberr';
   static const passwordd = 'passwordd';
   static const hgym = 'hgym';
   static const signInn = 'signInn';
+  static const discoverHowToShapeTheBody = 'discoverHowToShapeTheBody';
+  static const or = 'or';
+  static const createAccount = 'createAccount';
+  static const useCredentialsToLogin = 'useCredentialsToLogin';
+  static const welcomeBack = 'welcomeBack';
+  static const welcome = 'welcome';
+  static const emptyTryToAddData = 'emptyTryToAddData';
+  static const invalidPhone = 'invalidPhone';
+  static const invalidEmail = 'invalidEmail';
+  static const addPasswordFirst = 'addPasswordFirst';
+  static const passwordDosntMatch = 'passwordDosntMatch';
+  static const useCredentialsToRegister = 'useCredentialsToRegister';
+  static const confirmPassword = 'confirmPassword';
+  static const checkWhatsappForVerificationCode = 'checkWhatsappForVerificationCode';
+  static const didntReceiveCodeResend = 'didntReceiveCodeResend';
+  static const verifyOtp = 'verifyOtp';
 
 }

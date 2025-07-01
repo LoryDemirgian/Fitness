@@ -1,5 +1,4 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gymify/core/constants/apis_urls.dart';
 import 'package:gymify/core/routes/app_routes.dart';
 import 'package:gymify/core/services/app_info_service.dart';
 import 'package:gymify/core/services/cache_storage_services.dart';
@@ -13,7 +12,6 @@ import 'generated/codegen_loader.g.dart';
 
 Future<void> initVariables() async {
   ServicesLocator().init();
-  await ApisUrls().initBaseUrl();
   await AppInfoService().initInfo();
   await CacheStorageServices.init();
   await CacheStorageServices().initCacheLanguage();
