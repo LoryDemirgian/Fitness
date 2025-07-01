@@ -60,9 +60,11 @@ class _PaginatedListViewState extends State<PaginatedListView> {
             widget.separatorBuilder ?? (context, index) => const SizedBox(),
         itemCount: _calculateItemCount(),
         itemBuilder: (context, index) {
-          return index < widget.state.data!.length
-              ? widget.itemBuilder(index)
-              : _buildLoadingIndicator(context);
+          if (index >= widget.state.data!.length) {
+            return _buildLoadingIndicator(context);
+          } else {
+            return widget.itemBuilder(index);
+          }
         },
       ),
     );

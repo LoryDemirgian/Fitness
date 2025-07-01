@@ -99,16 +99,16 @@ class ErrorsHandler {
       if (e is AppUnderMaintenanceException) {
         return Left(AppUnderMaintenanceFailure());
       }
-      if (e is SessionExpiredException) {
-        final refreshResult = await TokenRepository(TokenDataSource())
-            .refreshToken(
-                TokenParameters(token: CacheStorageServices().refreshToken));
+      // if (e is SessionExpiredException) {
+      //   final refreshResult = await TokenRepository(TokenDataSource())
+      //       .refreshToken(
+      //           TokenParameters(token: CacheStorageServices().refreshToken));
 
-        return refreshResult.fold(
-          (l) => Left(l),
-          (r) => handleEither(future),
-        );
-      }
+      //   return refreshResult.fold(
+      //     (l) => Left(l),
+      //     (r) => handleEither(future),
+      //   );
+      // }
       if (e is ParsingException || e is TypeError) {
         return Left(
           ParsingFailure(

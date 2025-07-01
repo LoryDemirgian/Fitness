@@ -263,6 +263,27 @@
     "phoneNumberr": "رقم الهاتف",
     "passwordd": "كلمة المرور",
     "hgym": "م.صحي",
-    "signInn": "تسجيل دخول"
+    "signInn": "تسجيل دخول",
+    "discoverHowToShapeTheBody":"اكتشف كيف تبني جسمك",
+    "or":"او",
+    "createAccount":"انشاء حساب",
+    "useCredentialsToLogin": "استخدم بيانات الاعتماد الخاصة بك أدناه لتسجيل الدخول إلى حسابك",
+    "welcomeBack":"مرحبا بعودتك ",
+    "welcome":"مرحبا",
+    "emptyTryToAddData":"الحقل مطلوب",
+    "invalidPhone":"رقم الهاتف غير صحيح",
+    "invalidEmail":"الايميل غير صحيح",
+    "addPasswordFirst":"يحب ادخال كلمة مرور اولا",
+    "passwordDosntMatch":"كلمات المرور غير متطابقة",
+    "useCredentialsToRegister": "استخدم بيانات الاعتماد أدناه لإنشاء حساب",
+    "confirmPassword":"تأكيد كلمة المرور",
+    "checkWhatsappForVerificationCode":"تحقق من واتساب للحصول على رمز التحقق",
+    "didntReceiveCodeResend":"لم يصلك الرمز؟ أعد الإرسال",
+    "verifyOtp":"رمز التحقق",
+    "posts":"Posts",
+    "greetingMorning": "صباح الخير",
+    "greetingAfternoon": "مرحبًا",
+    "greetingEvening": "مساء الخير"
+    
 
 }

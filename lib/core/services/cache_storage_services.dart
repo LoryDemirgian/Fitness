@@ -73,6 +73,11 @@ class CacheStorageServices {
     await setLanguage(true);
   }
 
+  Future<void> setUserName(String name) async =>
+      await _preferences?.setString(_Keys.userName, name) ?? "";
+  String get userName => _preferences?.getString(_Keys.userName) ?? '';
+  Future<void> removeUserName() async => _preferences?.remove(_Keys.userName);
+
   // TODO: add your other variables
   // others functions
   /// ...
@@ -82,4 +87,5 @@ class _Keys {
   static const String token = 'token';
   static const String refreshToken = 'refresh_token';
   static const String language = 'language';
+  static const String userName = 'userName';
 }

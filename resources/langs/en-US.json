@@ -262,8 +262,27 @@
     "phoneNumberr": "PHONE-NUMBER...",
     "passwordd": "PASSWORD...",
     "hgym": "H.C GYM",
-    "signInn": "SIGNIN"
-
+    "signInn": "SIGNIN",
+    "discoverHowToShapeTheBody":"Discover How To         Shape The Body",
+    "or": "OR",
+    "createAccount":"Create Account",
+    "useCredentialsToLogin": "Use your credentials below and login to your account",
+    "welcomeBack":"Welcome Back!",
+    "welcome":"Welcome!",
+    "emptyTryToAddData":"Empty try to add data",
+    "invalidPhone":"Invalid Phone",
+    "invalidEmail": "Invalid Email",
+    "addPasswordFirst":"Add password first",
+    "passwordDosntMatch":"Password Dose not matches",
+    "useCredentialsToRegister": "Use your credentials below to create an account",
+    "confirmPassword":"Confirm Password",
+    "checkWhatsappForVerificationCode":"Check your WhatsApp for the verification code",
+    "didntReceiveCodeResend":"Didn’t receive the code? Resend again",
+    "verifyOtp":"Verify Otp",
+    "posts":"Posts",
+        "greetingMorning": "Good morning",
+    "greetingAfternoon": "Hello !",
+    "greetingEvening": "Good evening"
 
 
 }

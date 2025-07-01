@@ -1,15 +1,11 @@
-
-
 import 'package:go_router/go_router.dart';
-
-import '../screens/login_screen.dart';
+import 'package:gymify/modules/auth/presentation/screens/login_screen.dart';
 
 class LoginRoute {
-  static const String name = '/login';
-
+  static const name = "/login";
   static GoRoute route = GoRoute(
     path: name,
-
+    name: name,
     builder: (context, state) => LoginScreen(),
   );
 }
