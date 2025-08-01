@@ -8,21 +8,6 @@ import 'package:gymify/modules/auth/domain/parameters/register_parameters.dart';
 import 'package:gymify/modules/auth/domain/parameters/verify_otp_parameters.dart';
 
 abstract class AuthRepository {
-<<<<<<< HEAD
-
-
-  Future<Either<Failure, void>>  signup(SignUpParameters parameters);
-
-  Future<Either<Failure, void>> forgotPassword(ForgotPasswordParameters parameters);
-
-  Future<Either<Failure, ResetPasswordEntity>> resetPassword(ResetPasswordParameters parameters);
-
-  Future<Either<Failure, VerifyOtpEntity>> verifyotp(VerifyOtpParameters parameters);
-
-
-
-}
-=======
   Future<Either<Failure, LoginEntity>> login(LoginParameters parameters);
   Future<Either<Failure, RegisterEntity>> register(
     RegisterParameters parameters,
@@ -31,4 +16,3 @@ abstract class AuthRepository {
     VerifyOtpParameters parameters,
   );
 }
->>>>>>> b378003 (auth-fix)

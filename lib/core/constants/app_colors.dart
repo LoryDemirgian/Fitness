@@ -33,9 +33,15 @@ class AppColors {
   static const yellow = Colors.yellow;
   static const grey3 = Color(0xff7D848D);
   static const helloFontColor = Color(0xff90A5B4);
-
+  static const serviceFontTypeColor = Color(0xff707B81);
+  static const Color serviceTypeColor = Color(0xffE9EDEF);
+  static const Color favoriteRedColor = Color(0xffF40101);
+  static const Color blackWithOpacity15 = Color(0x21000000);
   static const phoneNumberInAccountsComponentColor = Color(0xFF37353A);
   static const activatedComponentColor = Color(0xFF4AC064);
+  static const Color blackWithOpacity5 = Color(0x0D000000);
+  static const Color tabBarColor = Color(0xffF4F4F4);
+  static const Color blackWithOpacity25 = Color(0x40000000);
 
   static const blackGradientColor = Color(0x00939393);
   static const blueForConsumedBalance = Color(0xFFB6DEFF);
@@ -45,6 +51,7 @@ class AppColors {
   static const needleDaysColor = Color(0xFF06BD62);
 
   static const Color keyBoardButtonColor = Color(0x0D000000);
+  static const Color fontGray = Color(0xff6E6E6E);
   static const Color subscriptionStatusComponentColor = Color(0xffF8F8F8);
   static const Color speedMetroFontBalanceColor = Color(0xFFB1B1B1);
   static const Color servicesItemFontColor = Color(0xFF454545);
@@ -85,6 +92,9 @@ class AppColors {
   static const Color subscriptionManagementColor = Color(0xFFF3F3F3);
   static const Color textGradientColor1 = Color(0xff6997C6);
   static const Color textGradientColor2 = Color(0xff300B23);
+  static const Color aboutUsAndBioComponentColor = Color(0xffF0F0F0);
+  static const Color grayWhite = Color(0xffB4BCC9);
+  static const Color primaryOpacity = Color(0xff612567);
   static const Color verifyShadowColor = Color.fromRGBO(148, 148, 148, 0.1);
 
   static const Color gradientColor1 = Color.fromRGBO(0, 0, 0, 0.2);
@@ -99,6 +109,8 @@ class AppColors {
 
   static MaterialColor _createMaterialColor(Color color) {
     Map<int, Color> swatch = {
+      37: color.withOpacity(0.37),
+      35: color.withOpacity(0.35),
       50: color.withOpacity(0.05),
       100: color.withOpacity(0.1),
       200: color.withOpacity(0.2),
@@ -113,6 +125,15 @@ class AppColors {
     return MaterialColor(color.value, swatch);
   }
 
+  static final MaterialColor aboutUsAndBioComponent = _createMaterialColor(
+    aboutUsAndBioComponentColor,
+  );
   static final MaterialColor lightMaterialColor = _createMaterialColor(black);
   static final MaterialColor darkMaterialColor = _createMaterialColor(white);
+  static final MaterialColor primaryOpacityColor= _createMaterialColor(
+    primaryOpacity,
+  );
+  static final MaterialColor grayWhiteMaterialColor = _createMaterialColor(
+    grayWhite,
+  );
 }

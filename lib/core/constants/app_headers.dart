@@ -13,8 +13,8 @@ class AppHeaders {
 
   // TODO : customize your Header
   Map<String, String> get baseHeaders => {
-    if (CacheStorageServices().hasToken)
-      "Authorization": "Bearer ${CacheStorageServices().token}",
+    "Authorization":
+        "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTkyLjE2OC4yMTguMTY5OjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3NTQwNTYxODMsImV4cCI6MTc1NDA1OTc4MywibmJmIjoxNzU0MDU2MTgzLCJqdGkiOiIwaGNmMlFqSmxkSU5PQVByIiwic3ViIjoiOCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.YXPmbt8tom8AmF2lQ-ONpDnQhZmpt014qbC9jL_kKOw ",
     "Content-Type": "application/json",
     "Accept": "*/*",
   };

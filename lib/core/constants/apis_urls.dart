@@ -11,7 +11,7 @@ class ApisUrls {
   factory ApisUrls() => _instance ??= ApisUrls._();
 
   /// [_baseUrl] base server url
-  final String _baseUrl = 'http://192.168.1.106:8000';
+  final String _baseUrl = 'http://192.168.218.169:8000';
 
   /// [_baseApiUrl] base API url
   String get _baseApiUrl => '$_baseUrl/api';
@@ -25,7 +25,18 @@ class ApisUrls {
   String get register => '$_baseApiUrl/auth/register/send-otp';
   String get verifyOtp => '$_baseApiUrl/auth/register/verify';
   String get getAds => "$_baseApiUrl/ads/all";
+  String get getEvents => "$_baseApiUrl/events/all";
   String getPosts(int page) => "$_baseApiUrl/posts?page=$page";
-  // String get refreshToken =>
-  //     '$_baseApiUrl/auth/refreshToken'; // TODO: implement your refresh token end point
+  String bookEvent(int id) => "$_baseApiUrl/event/$id/book";
+  String rate(int id) => "$_baseApiUrl/users/$id/rate";
+  String get getUsers => "$_baseApiUrl/users/filter";
+  String getComments(int id) => "$_baseApiUrl/users/$id/comments";
+  String get getExercisesToDay => "$_baseApiUrl/exercises/by-date";
+  String getExercisesWeek(String day) =>
+      "$_baseApiUrl/exercises/days?day_of_week=$day";
+  String getExercisesDate(String date) =>
+      "$_baseApiUrl/exercises/days?day_of_month=$date";
+  String getMeal(String meal) =>
+      "$_baseApiUrl/nutrition/today-meals?title=$meal";
+  String get getMusic => "$_baseApiUrl/tracks";
 }

@@ -19,4 +19,29 @@ class AppShadows {
     blurRadius: 4,
     spreadRadius: 3,
   );
+
+  static BoxShadow topComponentShadow = BoxShadow(
+    color: AppColors.blackWithOpacity5,
+    offset: Offset(0.w, 4.h),
+    blurRadius: 4,
+    spreadRadius: 0,
+  );
+  static BoxShadow tabBarShadow = BoxShadow(
+    color: AppColors.blackWithOpacity15,
+    offset: Offset(0.w, 4.h),
+    blurRadius: 4,
+    spreadRadius: 0,
+  );
+  static BoxShadow excisesShadowComponent = BoxShadow(
+    color: AppColors.grayWhiteMaterialColor[37]!,
+    offset: Offset(0.w, 5.h),
+    blurRadius: 15,
+    spreadRadius: 0,
+  );
+  static BoxShadow doctorAppointment = BoxShadow(
+    color: AppColors.blackWithOpacity25,
+    offset: Offset(0.w, 7.h),
+    blurRadius: 4,
+    spreadRadius: 0,
+  );
 }

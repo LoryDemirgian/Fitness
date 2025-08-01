@@ -14,7 +14,9 @@ class ImagesPaths {
   static const String _baseImagePath = 'assets/images';
   static const String image = '$_baseImagePath/image.png';
   static const String loginImage = '$_baseImagePath/loginImage.png';
-  
-
-
+  static const String defaultEvent = '$_baseImagePath/defaultEvent.png';
+  static const String breakfast = '$_baseImagePath/breakfast.png';
+  static const String dinner = '$_baseImagePath/dinner.png';
+  static const String snack = '$_baseImagePath/snack.png';
+  static const String lunch = '$_baseImagePath/lunch.png';
 }

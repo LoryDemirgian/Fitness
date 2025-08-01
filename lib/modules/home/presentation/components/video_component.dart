@@ -15,6 +15,8 @@ class _VideoComponentState extends State<VideoComponent> {
   late final ChewieController chewieController;
   @override
   void initState() {
+    print("/////////////////////////////");
+    print(widget.url);
     super.initState();
   }
 

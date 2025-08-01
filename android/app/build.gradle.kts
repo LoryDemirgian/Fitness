@@ -44,4 +44,8 @@ flutter {
 }
 dependencies {
     implementation("com.google.android.exoplayer:exoplayer:2.19.1")
+      implementation("com.google.android.exoplayer:exoplayer-core:2.19.1")
+    implementation("com.google.android.exoplayer:exoplayer-dash:2.19.1")
+    implementation("com.google.android.exoplayer:exoplayer-hls:2.19.1")
+    implementation("com.google.android.exoplayer:exoplayer-smoothstreaming:2.19.1")
 }
