@@ -63,7 +63,7 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
       child: TextFormField(
         focusNode: widget.focusNode,
         onEditingComplete: widget.onEditingComplete,
-        
+
         onChanged: widget.onChanged,
         style: const TextStyle(color: AppColors.black),
         readOnly: widget.readOnly,
@@ -73,10 +73,10 @@ class _AuthTextFormFieldState extends State<AuthTextFormField> {
         expands: widget.expands ?? false,
         cursorColor: AppColors.primary,
         textInputAction: widget.textInputAction,
-        
+
         decoration: InputDecoration(
           prefixIconConstraints: BoxConstraints(minWidth: 23, minHeight: 25),
-            
+
           label: widget.label,
           contentPadding: widget.contentPadding,
           enabledBorder: widget.enabledBorder,

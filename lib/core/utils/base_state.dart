@@ -28,6 +28,7 @@ import '../errors/failure.dart';
 ///  in you screen you will switch case in [BlocBuilder] by check [requestStatus] values
 
 class BaseState<T> extends Equatable {
+  
   // Represents the status of a request
   final RequestStatus requestStatus;
 

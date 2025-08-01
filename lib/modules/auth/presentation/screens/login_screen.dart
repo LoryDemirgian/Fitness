@@ -98,10 +98,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           height: 64.h,
                           width: 392.w,
                           child: AuthTextFormField(
+                            maxLines: 1,
                             validator: AppValidator.passwordValidator,
                             controller: passwordController,
                             hint: LocaleKeys.password.tr(),
-                            maxLines: 1,
+
                             isPass: true,
                             prefixIcon: Padding(
                               padding: const EdgeInsets.all(8.0),
