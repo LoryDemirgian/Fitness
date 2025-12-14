@@ -8,13 +8,13 @@ plugins {
 android {
     namespace = "com.example.gymify"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "29.0.13846066"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-
+flutter
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_11.toString()
     }

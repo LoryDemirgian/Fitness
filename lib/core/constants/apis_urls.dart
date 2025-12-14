@@ -11,7 +11,10 @@ class ApisUrls {
   factory ApisUrls() => _instance ??= ApisUrls._();
 
   /// [_baseUrl] base server url
-  final String _baseUrl = 'http://192.168.218.169:8000';
+  //final String _baseUrl = 'http://127.0.0.1:8000';
+  //final String _baseUrl = 'http://192.168.1.3:8000';
+  final String _baseUrl = 'http://10.0.2.2:8000';
+
 
   /// [_baseApiUrl] base API url
   String get _baseApiUrl => '$_baseUrl/api';
